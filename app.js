@@ -65,7 +65,7 @@ const CAR_DATABASE = [
     fuel: "Bensin",
     kilometer: 28000,
     kilometerStr: "28.000 km",
-    image: "assets/avanza_card.png", // Reuse visual asset
+    image: "assets/avanza_card.png",
     seller: "Hendra (Individu)"
   },
   {
@@ -123,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initFinancingCalculator();
   initTradeInWizard();
   initModals();
+  initScrollAnimations();
 });
 
 // 1. Navigation & Smooth Scroll Highlights
@@ -485,7 +486,7 @@ function initFinancingCalculator() {
   calculateKredit();
 }
 
-// 5. Zone 3: Pasang Iklan / Jual Mobil Wizard (Strict P2P / No emojis)
+// 5. Zone 3: Pasang Iklan Wizard (Horizontal Slide Transition Engine)
 let tradeInStep = 1;
 const tradeInData = {
   merek: "",
@@ -495,7 +496,7 @@ const tradeInData = {
 };
 
 function initTradeInWizard() {
-  const wizardSteps = document.querySelectorAll(".wizard-step-panel");
+  const wizardSteps = document.querySelectorAll(".wizard-slide-item");
   const stepIndicators = document.querySelectorAll(".wizard-indicator-step");
   
   const btnNext1 = document.getElementById("wizard-next-1");
@@ -555,30 +556,49 @@ function initTradeInWizard() {
 
   function goToStep(step) {
     tradeInStep = step;
+    
+    // Translate horizontal slider layout (Exactly 200ms horizontal translation)
+    const slider = document.getElementById("wizard-slider");
+    if (slider) {
+      slider.style.transform = `translateX(-${(step - 1) * 33.333}%)`;
+    }
+    
+    // Adjust opacity fading smoothly
     wizardSteps.forEach((panel, idx) => {
       if (idx + 1 === step) {
-        panel.classList.remove("hidden");
+        panel.style.opacity = "1";
       } else {
-        panel.classList.add("hidden");
+        panel.style.opacity = "0";
       }
     });
 
+    // Update Indicators using Smooth Color Transitions
     stepIndicators.forEach((ind, idx) => {
       const stepNum = idx + 1;
       const ring = ind.querySelector(".step-ring");
       const label = ind.querySelector(".step-label");
 
       if (stepNum < step) {
+        // Done State
         ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-cyan-500 text-white font-bold text-sm shadow-sm";
         ring.innerHTML = "Done";
+        if (stepNum === 1) label.textContent = "Done Detail Mobil";
+        else if (stepNum === 2) label.textContent = "Done Kondisi";
         label.className = "step-label hidden md:block text-xs font-semibold text-slate-700";
       } else if (stepNum === step) {
+        // Active State
         ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 text-white font-bold text-sm ring-4 ring-slate-100 shadow-sm";
         ring.innerHTML = stepNum;
+        if (stepNum === 1) label.textContent = "Detail Mobil";
+        else if (stepNum === 2) label.textContent = "2 Kondisi";
+        else if (stepNum === 3) label.textContent = "3 Taksiran";
         label.className = "step-label hidden md:block text-xs font-bold text-slate-900";
       } else {
+        // Pending State
         ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm";
         ring.innerHTML = stepNum;
+        if (stepNum === 2) label.textContent = "Kondisi";
+        else if (stepNum === 3) label.textContent = "Taksiran";
         label.className = "step-label hidden md:block text-xs font-medium text-slate-400";
       }
     });
@@ -622,7 +642,7 @@ function calculateTradeInValuation() {
       `- Kondisi: ${tradeInData.kondisi}\n` +
       `- Taksiran harga pasar: ${formatIDR(priceMin)} - ${formatIDR(priceMax)}\n\n` +
       `Bagaimana prosedur memasukkan iklan unit ini? Terima kasih.`;
-    btnWAInspection.href = `https://wa.me/628123456789?text=${encodeURIComponent(waText)}`;
+    btnWAInspection.href = `https://wa.link/wnrfd0?text=${encodeURIComponent(waText)}`;
   }
 }
 
@@ -673,7 +693,6 @@ function openCarDetail(carId) {
   document.getElementById("modal-color").textContent = car.color;
   document.getElementById("modal-year").textContent = car.year;
 
-  // Set Seller name in modal spec block
   const modalSellerName = document.getElementById("modal-seller-name");
   if (modalSellerName) {
     modalSellerName.textContent = car.seller;
@@ -709,20 +728,38 @@ function openCarDetail(carId) {
   document.body.classList.add("overflow-hidden");
 }
 
-// Global hook for contact button (No emojis)
+// Dynamic Seller Lead Routing (wa.link Variant)
 function contactSeller(carTitle, price, sellerName) {
-  const formattedPrice = formatIDR(price);
-  const waText = `Halo, saya tertarik dengan unit Anda yang diiklankan di MobilMudah:\n` +
-    `- Unit: ${carTitle}\n` +
-    `- Harga: ${formattedPrice}\n` +
-    `- Penjual: ${sellerName}\n\n` +
-    `Apakah unit ini masih tersedia untuk dinegosiasikan?`;
+  // Directly point the redirect endpoint link to the seller wa.link: https://wa.link/wnrfd0
+  // javascript appends pre-filled message matching title text:
+  const waText = `Halo, saya ingin beli ${carTitle}`;
+  const url = `https://wa.link/wnrfd0?text=${encodeURIComponent(waText)}`;
   
-  window.open(`https://wa.me/628123456789?text=${encodeURIComponent(waText)}`, '_blank');
+  window.open(url, '_blank');
 }
 
-// Global hook for Floating WhatsApp Button / Hubungi Admin (No emojis)
+// Global hook for Floating WhatsApp Button / Hubungi Admin (Uses hardcoded +62 0821 9998 8685)
 function contactGeneralWA() {
-  const waText = `Halo Admin MobilMudah, saya butuh bantuan mengenai pendaftaran akun, pemasangan iklan, atau verifikasi unit mobil bekas di marketplace Anda.`;
-  window.open(`https://wa.me/628123456789?text=${encodeURIComponent(waText)}`, '_blank');
+  const waText = `Halo Admin MobilMudah, saya butuh bantuan mengenai pendaftaran akun, pemasangan iklan, atau verifikasi unit mobil bekas.`;
+  window.open(`https://wa.me/6282199988685?text=${encodeURIComponent(waText)}`, '_blank');
+}
+
+// 7. Scroll Entry Animation Observer Engine
+function initScrollAnimations() {
+  const animateElements = document.querySelectorAll(".scroll-animate");
+  if (!animateElements.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        obs.unobserve(entry.target); // one-shot entrance
+      }
+    });
+  }, {
+    threshold: 0.05,
+    rootMargin: "0px 0px -40px 0px"
+  });
+
+  animateElements.forEach(el => observer.observe(el));
 }
