@@ -7,6 +7,17 @@
   --color-bg-light: #F8FAFC;     /* Ultra Light Grey */
 }
 
+/* Color fallbacks for custom brand colors */
+.bg-brand-target {
+  background-color: #0B132B !important;
+}
+.bg-brand-target:hover {
+  background-color: #1E293B !important;
+}
+.text-brand-target {
+  color: #0B132B !important;
+}
+
 /* Custom Base Configurations */
 body {
   font-family: 'Plus Jakarta Sans', sans-serif;
