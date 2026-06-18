@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MobilMudah - Cari & Jual Mobil Tanpa Ribet</title>
+  <meta name="description" content="Platform marketplace otomotif terbaik untuk membeli dan menjual mobil di Indonesia dengan simulasi kredit instan dan tukar tambah praktis.">
+  
+  <!-- Tailwind CSS v4 Play CDN -->
+  <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="index.css">
+
+  <!-- Leaflet CSS for Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <style type="text/css">
+    /* Extra Tailored Configuration for Tailwind v4 Play CDN */
+    @theme {
+      --color-primary: #0F172A;
+      --color-accent-orange: #F97316;
+      --color-accent-cyan: #0EA5E9;
+      --color-bg-panel: #F8FAFC;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- 1. Ultra-Lean Navbar -->
+  <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center shadow-lg shadow-orange-500/20">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-xl font-extrabold text-white tracking-tight leading-tight">Mobil<span class="text-orange-500">Mudah</span></span>
+            <span class="text-[9px] text-slate-400 font-medium tracking-widest uppercase">Cari & Jual Cepat</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Menu -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#cari" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Cari Mobil</a>
+          <a href="#showroom" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Featured Unit</a>
+          <a href="#simulasi" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Tukar Tambah & Kredit</a>
+          <a href="#kontak" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Hubungi Kami</a>
+        </nav>
+
+        <!-- Right Side Contact CTA -->
+        <div class="hidden md:flex items-center gap-4">
+          <a href="tel:628123456789" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold">
+            <svg class="w-5 h-5 text-orange-500 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+            </svg>
+            +62 812-3456-789
+          </a>
+          <a href="#kontak" class="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold rounded-xl shadow-md shadow-orange-500/20 hover:shadow-orange-500/35 hover:-translate-y-0.5 transition duration-200">
+            Hubungi Kami
+          </a>
+        </div>
+
+        <!-- Hamburger Icon for Mobile -->
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="Toggle Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-3 shadow-2xl">
+      <a href="#cari" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Cari Mobil</a>
+      <a href="#showroom" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Featured Unit</a>
+      <a href="#simulasi" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Tukar Tambah & Kredit</a>
+      <a href="#kontak" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Hubungi Kami</a>
+      <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
+        <a href="tel:628123456789" class="flex items-center gap-2 text-slate-300 text-sm font-semibold">
+          <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+          </svg>
+          +62 812-3456-789
+        </a>
+        <a href="#kontak" class="w-full text-center px-4 py-2.5 bg-orange-500 text-white font-bold rounded-lg text-xs">
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. Zone 1: Hero Section & Advanced Search Filters -->
+  <section id="cari" class="relative bg-slate-900 pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden flex items-center min-h-screen">
+    <!-- Background overlay containing the AI generated car visual -->
+    <div class="absolute inset-0 z-0">
+      <img src="assets/hero_car_banner.png" alt="MobilMudah Premium Banner" class="w-full h-full object-cover opacity-35 mix-blend-luminosity filter blur-[1px]">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/90 to-slate-900/40"></div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Side: Copy and Headline -->
+        <div class="lg:col-span-6 text-center lg:text-left">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/30 text-orange-400 text-xs font-semibold uppercase tracking-wider mb-6">
+            ✨ #1 Marketplace Terpercaya di Indonesia
+          </span>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
+            Temukan Mobil <br class="hidden sm:inline">Impianmu <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-500 via-orange-400 to-red-500">Di Sini</span>
+          </h1>
+          <p class="mt-6 text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+            Membeli & menjual mobil pilihan dengan garansi inspeksi menyeluruh, cicilan ringan, dan tukar tambah dalam 24 jam. Tanpa ribet, aman, dan transparan.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4">
+            <a href="#showroom" class="px-6 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 transition flex items-center gap-2">
+              Lihat Katalog Mobil
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"></path>
+              </svg>
+            </a>
+            <a href="#simulasi" class="px-6 py-3.5 bg-slate-800/80 hover:bg-slate-700/80 text-white font-bold rounded-xl border border-slate-700 hover:border-slate-600 backdrop-blur-md transition">
+              Cek Estimasi Tukar Tambah
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Advanced Search Filters Card -->
+        <div class="lg:col-span-6">
+          <div class="bg-white/95 backdrop-blur-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 glow-orange">
+            <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Cari Mobil Cepat</h2>
+            <p class="text-sm text-slate-500 mt-1 mb-6">Pilih kriteria untuk menemukan kecocokan unit yang tepat.</p>
+            
+            <form id="filter-form" class="space-y-4">
+              <!-- Basic Parameter Row -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <!-- Lokasi (Location) -->
+                <div class="flex flex-col gap-1">
+                  <label for="filter-lokasi" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Lokasi</label>
+                  <select id="filter-lokasi" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                    <option value="Semua">Semua Lokasi</option>
+                    <option value="Jabodetabek">Jabodetabek</option>
+                    <option value="Bandung">Bandung</option>
+                    <option value="Surabaya">Surabaya</option>
+                    <option value="Medan">Medan</option>
+                    <option value="Semarang">Semarang</option>
+                    <option value="Makassar">Makassar</option>
+                  </select>
+                </div>
+                <!-- Merek (Make) -->
+                <div class="flex flex-col gap-1">
+                  <label for="filter-merek" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Merek</label>
+                  <select id="filter-merek" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                    <option value="Semua">Semua Merek</option>
+                    <option value="Toyota">Toyota</option>
+                    <option value="Honda">Honda</option>
+                    <option value="Daihatsu">Daihatsu</option>
+                    <option value="Mitsubishi">Mitsubishi</option>
+                    <option value="Hyundai">Hyundai</option>
+                  </select>
+                </div>
+                <!-- Harga (Price Range) -->
+                <div class="flex flex-col gap-1">
+                  <label for="filter-harga" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Harga Maks</label>
+                  <select id="filter-harga" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition">
+                    <option value="Semua">Semua Harga</option>
+                    <option value="< 150">&lt; Rp 150 Juta</option>
+                    <option value="150-300">Rp 150jt - 300jt</option>
+                    <option value="> 300">&gt; Rp 300 Juta</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- "Filter Lanjutan" (Advanced Specs Toggle) -->
+              <div class="pt-2">
+                <button type="button" id="adv-toggle" class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-orange-500 transition-colors focus:outline-none">
+                  <svg id="adv-chevron" class="w-4.5 h-4.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                  </svg>
+                  <span>Filter Lanjutan (Spesifikasi)</span>
+                </button>
+
+                <!-- Expandable Drawer/Grid -->
+                <div id="adv-drawer" class="hidden mt-4 pt-4 border-t border-slate-100 space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- Transmisi Toggle Buttons -->
+                    <div class="space-y-1.5">
+                      <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Transmisi</span>
+                      <div class="flex rounded-lg border border-slate-200 p-0.5 bg-slate-100/50">
+                        <button type="button" data-value="Semua" class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md bg-slate-900 text-white transition-all text-center">Semua</button>
+                        <button type="button" data-value="Manual" class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:text-slate-900 transition-all text-center">Manual</button>
+                        <button type="button" data-value="Otomatis" class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:text-slate-900 transition-all text-center">Otomatis</button>
+                      </div>
+                    </div>
+
+                    <!-- Fuel Select -->
+                    <div class="space-y-1.5">
+                      <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Bahan Bakar</span>
+                      <div class="grid grid-cols-4 gap-1">
+                        <button type="button" data-value="Bensin" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-orange-500 bg-white transition text-center">Bensin</button>
+                        <button type="button" data-value="Diesel" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-orange-500 bg-white transition text-center">Diesel</button>
+                        <button type="button" data-value="Hybrid" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-orange-500 bg-white transition text-center">Hybrid</button>
+                        <button type="button" data-value="Listrik (EV)" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-orange-500 bg-white transition text-center">Listrik</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Color Chips Section -->
+                  <div class="space-y-1.5">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Pilihan Warna</span>
+                    <div class="flex items-center gap-3">
+                      <button type="button" data-value="Hitam" class="color-chip w-7 h-7 rounded-full bg-slate-950 border border-slate-800 cursor-pointer shadow-sm transition" title="Hitam"></button>
+                      <button type="button" data-value="Putih" class="color-chip w-7 h-7 rounded-full bg-white border border-slate-300 cursor-pointer shadow-sm transition" title="Putih"></button>
+                      <button type="button" data-value="Silver" class="color-chip w-7 h-7 rounded-full bg-slate-300 border border-slate-400 cursor-pointer shadow-sm transition" title="Silver"></button>
+                      <button type="button" data-value="Abu-abu" class="color-chip w-7 h-7 rounded-full bg-slate-500 border border-slate-600 cursor-pointer shadow-sm transition" title="Abu-abu"></button>
+                      <button type="button" data-value="Merah" class="color-chip w-7 h-7 rounded-full bg-red-600 border border-red-700 cursor-pointer shadow-sm transition" title="Merah"></button>
+                      <button type="button" data-value="Biru" class="color-chip w-7 h-7 rounded-full bg-blue-600 border border-blue-700 cursor-pointer shadow-sm transition" title="Biru"></button>
+                      <span class="text-[10px] text-slate-400 font-medium ml-1">*Klik chip untuk memilih warna</span>
+                    </div>
+                  </div>
+
+                  <!-- Kilometer Tier Selection -->
+                  <div class="space-y-1.5">
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Batas Jarak Tempuh (Kilometer)</span>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" data-value="< 20000" class="km-filter-btn py-2 text-xs font-bold rounded-lg border border-slate-200 bg-white transition hover:border-orange-500 text-center">&lt; 20.000 km</button>
+                      <button type="button" data-value="< 50000" class="km-filter-btn py-2 text-xs font-bold rounded-lg border border-slate-200 bg-white transition hover:border-orange-500 text-center">&lt; 50.000 km</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Filter Action Buttons -->
+              <div class="pt-2 grid grid-cols-12 gap-2">
+                <button type="button" id="btn-reset-filters" class="col-span-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-xl transition">
+                  Reset
+                </button>
+                <button type="submit" id="btn-cari" class="col-span-8 py-3 bg-gradient-to-r from-orange-500 to-red-500 hover:from-orange-600 hover:to-red-600 text-white text-sm font-extrabold rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-500/35 transition">
+                  Cari Mobil
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Zone 2: Mobil Pilihan (Featured Showroom) -->
+  <section id="showroom" class="py-24 bg-slate-50 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Title -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-orange-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Pilihan Terbaik</span>
+          <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Showroom Mobil Pilihan</h2>
+          <p class="text-slate-500 mt-2">Koleksi terkurasi dengan kondisi prima dan garansi resmi MobilMudah.</p>
+        </div>
+        <div class="mt-4 md:mt-0 flex gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            Siap Dikirim Instan
+          </span>
+        </div>
+      </div>
+
+      <!-- Car Grid -->
+      <div id="showroom-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- JS renders cards here dynamically -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. Zone 3: Simulasi Kredit & Tukar Tambah -->
+  <section id="simulasi" class="py-24 bg-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+        
+        <!-- Left Side: Tukar Tambah Wizard -->
+        <div class="lg:col-span-6 flex flex-col justify-between">
+          <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-100 h-full flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="text-orange-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Tukar Tambah</span>
+              <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">Jual / Tukar Tambah Praktis</h3>
+              <p class="text-sm text-slate-500 mt-1 mb-8">Estimasi harga instan dalam 3 langkah mudah. Kami beli dengan harga terbaik.</p>
+
+              <!-- Progress Indicator -->
+              <div class="flex items-center justify-between mb-8 max-w-sm">
+                <div class="wizard-indicator-step flex items-center gap-2" data-step="1">
+                  <div class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 text-white font-bold text-sm ring-4 ring-slate-100 shadow-sm">1</div>
+                  <span class="step-label hidden md:block text-xs font-bold text-slate-900">Merek & Tipe</span>
+                </div>
+                <div class="h-0.5 w-12 bg-slate-200"></div>
+                <div class="wizard-indicator-step flex items-center gap-2" data-step="2">
+                  <div class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm">2</div>
+                  <span class="step-label hidden md:block text-xs font-medium text-slate-400">Kondisi</span>
+                </div>
+                <div class="h-0.5 w-12 bg-slate-200"></div>
+                <div class="wizard-indicator-step flex items-center gap-2" data-step="3">
+                  <div class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm">3</div>
+                  <span class="step-label hidden md:block text-xs font-medium text-slate-400">Hasil</span>
+                </div>
+              </div>
+
+              <!-- Form Steps Container -->
+              <div class="space-y-6">
+                <!-- STEP 1: Brand & Model -->
+                <div class="wizard-step-panel" data-step="1">
+                  <div class="grid grid-cols-1 gap-4">
+                    <div class="flex flex-col gap-1.5">
+                      <label for="wizard-merek" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Merek Mobil</label>
+                      <select id="wizard-merek" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition font-medium">
+                        <option value="" disabled selected>Pilih Merek Mobil Anda</option>
+                        <option value="Toyota">Toyota</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Daihatsu">Daihatsu</option>
+                        <option value="Mitsubishi">Mitsubishi</option>
+                        <option value="Hyundai">Hyundai</option>
+                      </select>
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="wizard-model" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Model / Tipe Mobil</label>
+                      <input type="text" id="wizard-model" placeholder="Contoh: Avanza 1.3 G AT" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition font-medium">
+                    </div>
+                    <div class="flex flex-col gap-1.5">
+                      <label for="wizard-tahun" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tahun Produksi</label>
+                      <select id="wizard-tahun" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none transition font-medium">
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2019">2019</option>
+                        <option value="2018" selected>2018</option>
+                        <option value="2017">2017</option>
+                        <option value="2016">2016</option>
+                        <option value="2015">2015</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="mt-8 flex justify-end">
+                    <button type="button" id="wizard-next-1" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-sm transition">
+                      Lanjut Langkah 2
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 2: Condition -->
+                <div class="wizard-step-panel hidden" data-step="2">
+                  <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-3">Pilih Kondisi Fisik & Mesin Mobil</span>
+                  <div class="grid grid-cols-1 gap-3">
+                    <button type="button" data-condition="Sangat Baik" class="condition-card text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-orange-500 transition cursor-pointer flex gap-4 items-start">
+                      <div class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-300 mt-1">✓</div>
+                      <div>
+                        <h5 class="font-bold text-slate-900 text-sm">Sangat Baik</h5>
+                        <p class="text-xs text-slate-500 mt-1">Cat mulus tanpa baret, interior bersih/original, track record dealer resmi, ban tebal.</p>
+                      </div>
+                    </button>
+                    <button type="button" data-condition="Baik" class="condition-card text-left p-4 rounded-xl border-2 border-orange-500 bg-orange-50/20 transition cursor-pointer flex gap-4 items-start ring-4 ring-orange-500">
+                      <div class="w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center shrink-0 mt-1">✓</div>
+                      <div>
+                        <h5 class="font-bold text-slate-900 text-sm">Baik</h5>
+                        <p class="text-xs text-slate-500 mt-1">Baret halus normal pemakaian, mesin sehat, interior terawat, kelengkapan surat lengkap.</p>
+                      </div>
+                    </button>
+                    <button type="button" data-condition="Butuh Perbaikan" class="condition-card text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-orange-500 transition cursor-pointer flex gap-4 items-start">
+                      <div class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-300 mt-1">✓</div>
+                      <div>
+                        <h5 class="font-bold text-slate-900 text-sm">Butuh Perbaikan</h5>
+                        <p class="text-xs text-slate-500 mt-1">Ada penyok/baret dalam, interior kotor, mesin kasar/perlu servis besar, kelengkapan berkurang.</p>
+                      </div>
+                    </button>
+                  </div>
+                  <div class="mt-8 flex justify-between">
+                    <button type="button" id="wizard-prev-2" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition">
+                      Kembali
+                    </button>
+                    <button type="button" id="wizard-next-2" class="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-sm transition">
+                      Dapatkan Estimasi
+                    </button>
+                  </div>
+                </div>
+
+                <!-- STEP 3: Results -->
+                <div class="wizard-step-panel hidden" data-step="3">
+                  <div class="bg-white rounded-2xl p-6 border border-slate-200 text-center shadow-sm">
+                    <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block">Taksiran Harga Mobil Anda</span>
+                    <h4 id="trade-result-car" class="font-extrabold text-slate-800 text-lg mt-2">Toyota Avanza 2018</h4>
+                    <div id="trade-result-range" class="text-2xl sm:text-3xl font-extrabold text-orange-500 tracking-tight mt-3 mb-1">
+                      Rp 140.000.000 - Rp 155.000.000
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-medium block">*Harga bersifat estimasi awal tergantung hasil inspeksi fisik langsung</span>
+                  </div>
+
+                  <div class="mt-6 flex flex-col gap-2">
+                    <a id="trade-wa-btn" href="#" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold rounded-xl shadow-md text-center transition flex items-center justify-center gap-2">
+                      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.967C16.59 1.973 14.113 1.05 11.492 1.05 6.056 1.05 1.632 5.42 1.629 10.85c-.001 1.705.452 3.37 1.312 4.86l-.86 3.146 3.228-.846c1.294.707 2.766 1.096 4.348 1.1z"/></svg>
+                      Jadwalkan Inspeksi Gratis
+                    </a>
+                    <button type="button" id="wizard-reset" class="w-full py-3 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold rounded-xl transition">
+                      Ulangi Taksiran
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Simulasi Kredit -->
+        <div id="simulasi-section" class="lg:col-span-6 flex flex-col justify-between">
+          <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white h-full flex flex-col justify-between shadow-2xl relative overflow-hidden glow-cyan">
+            <!-- Background glow nodes -->
+            <div class="absolute w-64 h-64 bg-cyan-500/10 rounded-full filter blur-3xl -top-20 -right-20 pointer-events-none"></div>
+            
+            <div>
+              <span class="text-cyan-400 text-xs font-extrabold uppercase tracking-widest block mb-2">Simulasi Keuangan</span>
+              <h3 class="text-2xl font-extrabold text-white tracking-tight">Kalkulator Cicilan Kredit</h3>
+              <p class="text-sm text-slate-400 mt-1 mb-8">Hitung estimasi pengeluaran bulanan secara transparan.</p>
+
+              <div class="space-y-6 relative z-10">
+                <!-- Harga Mobil Input -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="sim-price" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Harga Mobil (Rupiah)</label>
+                  <input type="number" id="sim-price" value="215000000" min="50000000" max="2000000000" step="5000000" class="bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition font-semibold">
+                </div>
+
+                <!-- DP Percentage Slider -->
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between items-baseline">
+                    <label for="sim-dp" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Uang Muka / Down Payment (DP)</label>
+                    <span id="sim-dp-percent-val" class="text-sm font-extrabold text-cyan-400">20%</span>
+                  </div>
+                  <input type="range" id="sim-dp" min="20" max="80" value="20" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                  <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                    <span>Min: 20%</span>
+                    <span id="sim-dp-amount" class="font-semibold text-slate-300">Rp 43.000.000</span>
+                    <span>Max: 80%</span>
+                  </div>
+                </div>
+
+                <!-- Tenor Selection -->
+                <div class="flex flex-col gap-1.5">
+                  <label for="sim-tenor" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tenor Kredit (Jangka Waktu)</label>
+                  <select id="sim-tenor" class="bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition font-semibold">
+                    <option value="12">12 Bulan (1 Tahun) - Bunga ~4.5%</option>
+                    <option value="24">24 Bulan (2 Tahun) - Bunga ~4.8%</option>
+                    <option value="36" selected>36 Bulan (3 Tahun) - Bunga ~5.0%</option>
+                    <option value="48">48 Bulan (4 Tahun) - Bunga ~5.5%</option>
+                    <option value="60">60 Bulan (5 Tahun) - Bunga ~6.0%</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Calculation Output Cards -->
+            <div class="mt-8 pt-6 border-t border-slate-800 relative z-10">
+              <div class="grid grid-cols-2 gap-4 mb-5">
+                <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Uang Muka (DP)</span>
+                  <span id="sim-result-dp" class="font-extrabold text-sm text-slate-200 mt-0.5 block">Rp 43.000.000</span>
+                </div>
+                <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-800">
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Pokok Pinjaman</span>
+                  <span id="sim-result-loan" class="font-extrabold text-sm text-slate-200 mt-0.5 block">Rp 172.000.000</span>
+                </div>
+              </div>
+              
+              <div class="bg-gradient-to-r from-slate-800 to-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between">
+                <div>
+                  <span class="text-xs text-cyan-400 font-bold block uppercase tracking-wider">Estimasi Cicilan / Bulan</span>
+                  <span id="sim-result-monthly" class="text-2xl font-black text-white tracking-tight mt-1 block">Rp 5.494.444</span>
+                </div>
+                <button type="button" onclick="contactGeneralWA()" class="px-4 py-2.5 bg-cyan-400 hover:bg-cyan-500 text-slate-950 font-black rounded-lg text-xs transition">
+                  Ajukan Kredit
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. Zone 4: Hubungi Kami & Lokasi (The Closer) -->
+  <section id="kontak" class="py-24 bg-slate-950 text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left details panel -->
+        <div class="lg:col-span-5 space-y-8">
+          <div>
+            <span class="text-orange-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Kontak Resmi</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Kunjungi Showroom Kami</h2>
+            <p class="text-slate-400 mt-3">Konsultasi mobil impian, uji jalan (test drive), hingga inspeksi fisik gratis didampingi staf profesional kami.</p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Operasional Hours Card -->
+            <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800/60 shadow-lg">
+              <h4 class="font-bold text-sm text-white border-b border-slate-800 pb-2.5 flex items-center gap-2">
+                <svg class="w-4 h-4 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                Jam Operasional Showroom
+              </h4>
+              <ul class="text-xs text-slate-300 mt-3 space-y-2">
+                <li class="flex justify-between"><span>Senin - Sabtu:</span> <span class="font-bold text-white">09:00 - 19:00 WIB</span></li>
+                <li class="flex justify-between"><span>Minggu / Libur:</span> <span class="font-bold text-orange-400">10:00 - 17:00 WIB</span></li>
+              </ul>
+            </div>
+
+            <!-- General Contact -->
+            <div class="bg-slate-900 rounded-2xl p-5 border border-slate-800/60 shadow-lg">
+              <h4 class="font-bold text-sm text-white border-b border-slate-800 pb-2.5 flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Saluran Hubungan
+              </h4>
+              <ul class="text-xs text-slate-300 mt-3 space-y-2">
+                <li class="flex items-center gap-2">
+                  <span class="text-slate-400 font-semibold w-16">E-mail:</span>
+                  <a href="mailto:info@mobilmudah.co.id" class="text-white hover:text-orange-500 transition-colors font-medium">info@mobilmudah.co.id</a>
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="text-slate-400 font-semibold w-16">Alamat:</span>
+                  <span class="text-slate-300 font-medium leading-snug">Sudirman Central Business District (SCBD) Lot 17, Jakarta Selatan, 12190</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Interactive Leaflet Map Placeholder / Display -->
+        <div class="lg:col-span-7">
+          <div class="bg-slate-900 rounded-3xl p-3 shadow-2xl border border-slate-850 h-[380px] sm:h-[450px] relative overflow-hidden">
+            <!-- The Map container -->
+            <div id="map" class="w-full h-full rounded-2xl z-0"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 border-t border-slate-900 py-8 text-center text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>© 2026 MobilMudah. Seluruh hak cipta dilindungi undang-undang. Cari & Jual Mobil Tanpa Ribet.</p>
+    </div>
+  </footer>
+
+  <!-- 6. FLOATING WHATSAPP BUTTON -->
+  <button onclick="contactGeneralWA()" class="fixed bottom-6 right-6 z-40 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:bg-emerald-600 hover:-translate-y-1 transition duration-300 animate-pulse-wa flex items-center justify-center" aria-label="Chat WhatsApp">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.967C16.59 1.973 14.113 1.05 11.492 1.05 6.056 1.05 1.632 5.42 1.629 10.85c-.001 1.705.452 3.37 1.312 4.86l-.86 3.146 3.228-.846c1.294.707 2.766 1.096 4.348 1.1z"/>
+    </svg>
+  </button>
+
+  <!-- 7. CAR DETAILS MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 flex">
+    <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+      <!-- Header with Close Button -->
+      <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
+        <h4 id="modal-title" class="font-extrabold text-slate-900 text-lg sm:text-xl line-clamp-1">Toyota Avanza 1.3 G AT 2022</h4>
+        <button id="modal-close" class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition" aria-label="Close Modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable content area -->
+      <div class="overflow-y-auto p-6 space-y-6 flex-1">
+        <!-- Visual -->
+        <div class="h-64 sm:h-80 w-full rounded-2xl bg-slate-100 overflow-hidden border border-slate-100">
+          <img id="modal-image" src="" alt="Detail Mobil" class="w-full h-full object-cover">
+        </div>
+
+        <!-- Specifications grid -->
+        <div class="space-y-3">
+          <h5 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Spesifikasi Detail</h5>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Lokasi</span>
+              <span id="modal-location" class="font-bold text-slate-800 text-sm mt-0.5 block">Jakarta Selatan</span>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Transmisi</span>
+              <span id="modal-transmisi" class="font-bold text-slate-800 text-sm mt-0.5 block">Otomatis</span>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Kilometer</span>
+              <span id="modal-km" class="font-bold text-slate-800 text-sm mt-0.5 block">25.000 km</span>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Bahan Bakar</span>
+              <span id="modal-fuel" class="font-bold text-slate-800 text-sm mt-0.5 block">Bensin</span>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Warna</span>
+              <span id="modal-color" class="font-bold text-slate-800 text-sm mt-0.5 block">Silver</span>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Tahun</span>
+              <span id="modal-year" class="font-bold text-slate-800 text-sm mt-0.5 block">2022</span>
+            </div>
+            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-100 col-span-2">
+              <span class="text-[10px] text-slate-400 font-bold block uppercase">Jaminan Inspeksi</span>
+              <span class="font-bold text-emerald-600 text-sm mt-0.5 block flex items-center gap-1">
+                Lolos 150+ Titik Inspeksi ✓
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info / Disclaimer Alert -->
+        <div class="bg-orange-50/45 border border-orange-200/50 rounded-2xl p-4 flex gap-3">
+          <div class="text-orange-500 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.063.852l-.708 2.836a.75.75 0 001.063.852l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"></path>
+            </svg>
+          </div>
+          <p class="text-xs text-slate-600 leading-normal">
+            <strong>Mobil Pilihan Garansi MobilMudah:</strong> Kami menjamin mobil bebas tabrakan besar, bebas banjir, kilometer asli, dan keabsahan dokumen hukum 100%. Garansi mesin dan transmisi selama 12 bulan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Action Area -->
+      <div class="p-6 border-t border-slate-100 bg-slate-50 flex items-center justify-between gap-4 shrink-0">
+        <div>
+          <span class="text-[10px] text-slate-400 font-bold block uppercase">Harga Cash</span>
+          <span id="modal-price" class="text-xl sm:text-2xl font-black text-slate-900">Rp 215.000.000</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="modal-sim-btn" class="px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
+            Simulasi Cicilan
+          </button>
+          <button id="modal-wa-btn" class="px-4 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center gap-1 transition">
+            Hubungi Sales
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaflet Javascript library for interactive mapping -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Core Javascript code -->
+  <script src="app.js"></script>
+
+  <script>
+    // Leaflet Map Initialization centered at Sudirman SCBD Jakarta
+    try {
+      const map = L.map('map', {
+        center: [-6.223, 106.811],
+        zoom: 15,
+        scrollWheelZoom: false // disable zoom scroll for scroll-first UX
+      });
+
+      // Dark Mode/Slate Tile Layer (CartoDB Positron) to match premium navy look
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 20
+      }).addTo(map);
+
+      // Custom Orange Marker
+      const myIcon = L.divIcon({
+        className: 'custom-div-icon',
+        html: "<div class='w-5 h-5 bg-orange-500 rounded-full border-2 border-white ring-4 ring-orange-500/20 shadow-md animate-bounce'></div>",
+        iconSize: [20, 20],
+        iconAnchor: [10, 10]
+      });
+
+      L.marker([-6.223, 106.811], {icon: myIcon})
+        .addTo(map)
+        .bindPopup("<div class='p-1'><b class='text-slate-900 text-sm'>Showroom SCBD MobilMudah</b><p class='text-xs text-slate-500 mt-1'>Sudirman Central Business District Lot 17</p></div>")
+        .openPopup();
+    } catch(err) {
+      console.warn("Map failed to load:", err);
+    }
+  </script>
+</body>
+</html>
