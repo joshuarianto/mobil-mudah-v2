@@ -2,7 +2,6 @@
 
 :root {
   --color-primary: #0F172A;      /* Deep Navy */
-  --color-accent-orange: #F97316; /* Energy Orange */
   --color-accent-cyan: #0EA5E9;   /* Electric Cyan */
   --color-bg-light: #F8FAFC;     /* Ultra Light Grey */
 }
@@ -71,10 +70,6 @@ html {
 }
 
 /* Glow effects */
-.glow-orange {
-  box-shadow: 0 0 20px rgba(249, 115, 22, 0.2);
-}
-
 .glow-cyan {
   box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
 }
@@ -91,7 +86,7 @@ html {
   height: 2px;
   bottom: -4px;
   left: 0;
-  background-color: var(--color-accent-orange);
+  background-color: var(--color-accent-cyan);
   transition: width 0.3s ease;
 }
 .nav-link:hover::after,
@@ -110,22 +105,22 @@ html {
 
 /* Input sliders custom style overrides */
 input[type="range"]::-webkit-slider-thumb {
-  background: var(--color-accent-orange);
+  background: var(--color-accent-cyan);
   cursor: pointer;
   border-radius: 9999px;
   width: 18px;
   height: 18px;
   appearance: none;
   -webkit-appearance: none;
-  box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
 }
 
 input[type="range"]::-moz-range-thumb {
-  background: var(--color-accent-orange);
+  background: var(--color-accent-cyan);
   cursor: pointer;
   border-radius: 9999px;
   width: 18px;
   height: 18px;
   border: none;
-  box-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.4);
 }

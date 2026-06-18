@@ -1,4 +1,4 @@
-// MobilMudah Car Database
+// MobilMudah Car Database (P2P / Multi-seller layout)
 const CAR_DATABASE = [
   {
     id: 1,
@@ -14,7 +14,8 @@ const CAR_DATABASE = [
     fuel: "Bensin",
     kilometer: 25000,
     kilometerStr: "25.000 km",
-    image: "assets/avanza_card.png"
+    image: "assets/avanza_card.png",
+    seller: "Budi (Individu)"
   },
   {
     id: 2,
@@ -30,7 +31,8 @@ const CAR_DATABASE = [
     fuel: "Bensin",
     kilometer: 35000,
     kilometerStr: "35.000 km",
-    image: "assets/brio_card.png"
+    image: "assets/brio_card.png",
+    seller: "Siti (Individu)"
   },
   {
     id: 3,
@@ -46,23 +48,25 @@ const CAR_DATABASE = [
     fuel: "Bensin",
     kilometer: 12000,
     kilometerStr: "12.000 km",
-    image: "assets/xpander_card.png"
+    image: "assets/xpander_card.png",
+    seller: "PT Jaya Motor (Dealer Partner)"
   },
   {
     id: 4,
-    title: "Hyundai Ioniq 5 Signature Long Range 2023",
-    make: "Hyundai",
-    model: "Ioniq 5",
-    year: 2023,
-    price: 720000000,
-    priceStr: "Rp 720 Juta",
-    location: "Jabodetabek",
+    title: "Suzuki Ertiga 1.5 GX AT 2021",
+    make: "Suzuki",
+    model: "Ertiga",
+    year: 2021,
+    price: 185000000,
+    priceStr: "Rp 185 Juta",
+    location: "Surabaya",
     transmission: "Otomatis",
-    color: "Abu-abu",
-    fuel: "Listrik (EV)",
-    kilometer: 8000,
-    kilometerStr: "8.000 km",
-    image: "assets/ioniq_card.png"
+    color: "Silver",
+    fuel: "Bensin",
+    kilometer: 28000,
+    kilometerStr: "28.000 km",
+    image: "assets/avanza_card.png", // Reuse visual asset
+    seller: "Hendra (Individu)"
   },
   {
     id: 5,
@@ -78,7 +82,8 @@ const CAR_DATABASE = [
     fuel: "Bensin",
     kilometer: 18000,
     kilometerStr: "18.000 km",
-    image: "assets/raize_card.png"
+    image: "assets/raize_card.png",
+    seller: "PT Sahabat Mobil (Dealer Partner)"
   },
   {
     id: 6,
@@ -94,7 +99,8 @@ const CAR_DATABASE = [
     fuel: "Bensin",
     kilometer: 22000,
     kilometerStr: "22.000 km",
-    image: "assets/hrv_card.png"
+    image: "assets/hrv_card.png",
+    seller: "David (Individu)"
   }
 ];
 
@@ -137,10 +143,10 @@ function initNavbarScroll() {
     });
 
     navLinks.forEach(link => {
-      link.classList.remove("active", "text-orange-500", "font-semibold");
+      link.classList.remove("active", "text-cyan-400", "font-semibold");
       link.classList.add("text-slate-300");
       if (link.getAttribute("href") === `#${current}`) {
-        link.classList.add("active", "text-orange-500", "font-semibold");
+        link.classList.add("active", "text-cyan-400", "font-semibold");
         link.classList.remove("text-slate-300");
       }
     });
@@ -206,12 +212,11 @@ function initFilterSystem() {
   const colorChips = document.querySelectorAll(".color-chip");
   colorChips.forEach(chip => {
     chip.addEventListener("click", () => {
-      colorChips.forEach(c => c.classList.remove("ring-4", "ring-orange-500", "scale-110"));
+      colorChips.forEach(c => c.classList.remove("ring-4", "ring-cyan-500", "scale-110"));
       if (activeFilters.warna === chip.dataset.value) {
-        // Toggle off if clicked again
         activeFilters.warna = "Semua";
       } else {
-        chip.classList.add("ring-4", "ring-orange-500", "scale-110");
+        chip.classList.add("ring-4", "ring-cyan-500", "scale-110");
         activeFilters.warna = chip.dataset.value;
       }
     });
@@ -222,13 +227,13 @@ function initFilterSystem() {
   fuelButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       fuelButtons.forEach(b => {
-        b.classList.remove("bg-orange-500", "text-white", "border-orange-500");
+        b.classList.remove("bg-cyan-500", "text-white", "border-cyan-500");
         b.classList.add("bg-white", "text-slate-700", "border-slate-200");
       });
       if (activeFilters.bahanBakar === btn.dataset.value) {
         activeFilters.bahanBakar = "Semua";
       } else {
-        btn.classList.add("bg-orange-500", "text-white", "border-orange-500");
+        btn.classList.add("bg-cyan-500", "text-white", "border-cyan-500");
         btn.classList.remove("bg-white", "text-slate-700", "border-slate-200");
         activeFilters.bahanBakar = btn.dataset.value;
       }
@@ -240,13 +245,13 @@ function initFilterSystem() {
   kmButtons.forEach(btn => {
     btn.addEventListener("click", () => {
       kmButtons.forEach(b => {
-        b.classList.remove("bg-orange-500", "text-white", "border-orange-500");
+        b.classList.remove("bg-cyan-500", "text-white", "border-cyan-500");
         b.classList.add("bg-white", "text-slate-700", "border-slate-200");
       });
       if (activeFilters.kilometer === btn.dataset.value) {
         activeFilters.kilometer = "Semua";
       } else {
-        btn.classList.add("bg-orange-500", "text-white", "border-orange-500");
+        btn.classList.add("bg-cyan-500", "text-white", "border-cyan-500");
         btn.classList.remove("bg-white", "text-slate-700", "border-slate-200");
         activeFilters.kilometer = btn.dataset.value;
       }
@@ -257,7 +262,6 @@ function initFilterSystem() {
   const btnReset = document.getElementById("btn-reset-filters");
   if (btnReset) {
     btnReset.addEventListener("click", () => {
-      // Reset variables
       activeFilters = {
         lokasi: "Semua",
         merek: "Semua",
@@ -268,12 +272,10 @@ function initFilterSystem() {
         kilometer: "Semua"
       };
 
-      // Reset DOM selects
       if (lokasiSelect) lokasiSelect.value = "Semua";
       if (merekSelect) merekSelect.value = "Semua";
       if (hargaSelect) hargaSelect.value = "Semua";
 
-      // Reset segmented buttons
       txButtons.forEach((b, idx) => {
         b.classList.remove("bg-slate-900", "text-white", "border-slate-900");
         b.classList.add("bg-white", "text-slate-700", "border-slate-200");
@@ -282,22 +284,18 @@ function initFilterSystem() {
         }
       });
 
-      // Reset chips
-      colorChips.forEach(c => c.classList.remove("ring-4", "ring-orange-500", "scale-110"));
+      colorChips.forEach(c => c.classList.remove("ring-4", "ring-cyan-500", "scale-110"));
 
-      // Reset fuel buttons
       fuelButtons.forEach(b => {
-        b.classList.remove("bg-orange-500", "text-white", "border-orange-500");
+        b.classList.remove("bg-cyan-500", "text-white", "border-cyan-500");
         b.classList.add("bg-white", "text-slate-700", "border-slate-200");
       });
 
-      // Reset km buttons
       kmButtons.forEach(b => {
-        b.classList.remove("bg-orange-500", "text-white", "border-orange-500");
+        b.classList.remove("bg-cyan-500", "text-white", "border-cyan-500");
         b.classList.add("bg-white", "text-slate-700", "border-slate-200");
       });
 
-      // Re-run search
       performSearch();
     });
   }
@@ -307,14 +305,12 @@ function initFilterSystem() {
   if (btnCari) {
     btnCari.addEventListener("click", (e) => {
       e.preventDefault();
-      // Read select box values right before search
       if (lokasiSelect) activeFilters.lokasi = lokasiSelect.value;
       if (merekSelect) activeFilters.merek = merekSelect.value;
       if (hargaSelect) activeFilters.harga = hargaSelect.value;
 
       performSearch();
       
-      // Auto scroll smoothly to showroom section
       const showroomSec = document.getElementById("showroom");
       if (showroomSec) {
         showroomSec.scrollIntoView({ behavior: "smooth" });
@@ -326,7 +322,6 @@ function initFilterSystem() {
 // Perform Filter Operation on Database
 function performSearch() {
   const filtered = CAR_DATABASE.filter(car => {
-    // 1. Lokasi check
     if (activeFilters.lokasi !== "Semua") {
       if (activeFilters.lokasi === "Jabodetabek") {
         if (car.location !== "Jabodetabek") return false;
@@ -335,12 +330,10 @@ function performSearch() {
       }
     }
 
-    // 2. Merek check
     if (activeFilters.merek !== "Semua") {
       if (car.make.toLowerCase() !== activeFilters.merek.toLowerCase()) return false;
     }
 
-    // 3. Harga range check
     if (activeFilters.harga !== "Semua") {
       if (activeFilters.harga === "< 150") {
         if (car.price >= 150000000) return false;
@@ -351,22 +344,18 @@ function performSearch() {
       }
     }
 
-    // 4. Transmisi check
     if (activeFilters.transmisi !== "Semua") {
       if (car.transmission.toLowerCase() !== activeFilters.transmisi.toLowerCase()) return false;
     }
 
-    // 5. Warna check
     if (activeFilters.warna !== "Semua") {
       if (car.color.toLowerCase() !== activeFilters.warna.toLowerCase()) return false;
     }
 
-    // 6. Bahan Bakar check
     if (activeFilters.bahanBakar !== "Semua") {
       if (car.fuel.toLowerCase() !== activeFilters.bahanBakar.toLowerCase()) return false;
     }
 
-    // 7. Kilometer check
     if (activeFilters.kilometer !== "Semua") {
       if (activeFilters.kilometer === "< 20000") {
         if (car.kilometer >= 20000) return false;
@@ -381,7 +370,7 @@ function performSearch() {
   renderFeaturedInventory(filtered);
 }
 
-// 3. Zone 2: Render Car Cards to grid
+// 3. Zone 2: Render Car Cards to grid (P2P / Multi-seller Layout)
 function renderFeaturedInventory(carsList) {
   const showroomGrid = document.getElementById("showroom-grid");
   if (!showroomGrid) return;
@@ -389,7 +378,7 @@ function renderFeaturedInventory(carsList) {
   if (carsList.length === 0) {
     showroomGrid.innerHTML = `
       <div class="col-span-full py-16 text-center">
-        <svg class="mx-auto h-16 w-16 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <svg class="mx-auto h-16 w-16 text-slate-350" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <h3 class="mt-4 text-xl font-bold text-slate-800">Tidak Ada Mobil yang Cocok</h3>
@@ -406,17 +395,22 @@ function renderFeaturedInventory(carsList) {
     <div class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl border border-slate-100 card-zoom flex flex-col h-full">
       <div class="relative overflow-hidden h-48 md:h-52 bg-slate-100">
         <img src="${car.image}" alt="${car.title}" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
-        <span class="absolute top-3 left-3 bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-xs font-semibold text-slate-700 shadow-sm border border-slate-100 flex items-center gap-1">
-          <svg class="w-3.5 h-3.5 text-orange-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-          </svg>
-          ${car.location}
-        </span>
+        <div class="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
+          <span class="bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-full text-[10px] font-bold text-slate-700 shadow-sm border border-slate-100 flex items-center gap-1">
+            <svg class="w-3 h-3 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+            </svg>
+            ${car.location}
+          </span>
+          <span class="bg-slate-900/90 backdrop-blur-md px-2.5 py-1 rounded-full text-[9px] font-extrabold text-cyan-400 tracking-wider uppercase border border-slate-800">
+            Penjual: ${car.seller}
+          </span>
+        </div>
       </div>
       <div class="p-5 flex-1 flex flex-col justify-between">
         <div>
-          <h4 class="font-bold text-slate-900 text-lg line-clamp-2 leading-snug hover:text-orange-500 transition-colors">${car.title}</h4>
+          <h4 class="font-bold text-slate-900 text-lg line-clamp-2 leading-snug hover:text-cyan-500 transition-colors">${car.title}</h4>
           <div class="mt-3 flex items-center flex-wrap gap-2 text-xs font-medium text-slate-500">
             <span class="bg-slate-100 px-2.5 py-1 rounded-md">${car.transmission}</span>
             <span class="bg-slate-100 px-2.5 py-1 rounded-md">${car.kilometerStr}</span>
@@ -432,9 +426,8 @@ function renderFeaturedInventory(carsList) {
             <button onclick="openCarDetail(${car.id})" class="px-3 py-2.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg transition text-center">
               Lihat Detail
             </button>
-            <button onclick="contactSeller('${car.title}', ${car.price})" class="px-3 py-2.5 text-xs font-bold text-white bg-orange-500 hover:bg-orange-600 rounded-lg shadow-sm hover:shadow-orange-500/10 transition text-center flex items-center justify-center gap-1">
-              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.967C16.59 1.973 14.113 1.05 11.492 1.05 6.056 1.05 1.632 5.42 1.629 10.85c-.001 1.705.452 3.37 1.312 4.86l-.86 3.146 3.228-.846c1.294.707 2.766 1.096 4.348 1.1z"/></svg>
-              Hubungi
+            <button onclick="contactSeller('${car.title}', ${car.price}, '${car.seller}')" class="px-3 py-2.5 text-xs font-bold text-white bg-emerald-500 hover:bg-emerald-600 rounded-lg shadow-sm hover:shadow-emerald-500/10 transition text-center flex items-center justify-center gap-1">
+              Hubungi Penjual
             </button>
           </div>
         </div>
@@ -462,12 +455,9 @@ function initFinancingCalculator() {
     const dpPercent = parseInt(sliderDP.value) || 20;
     const tenorMonths = parseInt(selectTenor.value) || 36;
 
-    // DP Rupiah amount
     const dpAmount = Math.round(rawPrice * (dpPercent / 100));
     const loanPrincipal = rawPrice - dpAmount;
 
-    // Set interest rates based on Tenor (Professional model)
-    // 12m = 4.5%, 24m = 4.8%, 36m = 5.0%, 48m = 5.5%, 60m = 6.0%
     let interestRateYearly = 0.05;
     if (tenorMonths === 12) interestRateYearly = 0.045;
     else if (tenorMonths === 24) interestRateYearly = 0.048;
@@ -480,7 +470,6 @@ function initFinancingCalculator() {
     const totalReturn = loanPrincipal + totalInterest;
     const monthlyInstallment = Math.round(totalReturn / tenorMonths);
 
-    // Update displays
     displayDPPercent.textContent = `${dpPercent}%`;
     displayDPAmount.textContent = formatIDR(dpAmount);
 
@@ -489,16 +478,14 @@ function initFinancingCalculator() {
     resultLoan.textContent = formatIDR(loanPrincipal);
   }
 
-  // Bind Events
   inputPrice.addEventListener("input", calculateKredit);
   sliderDP.addEventListener("input", calculateKredit);
   selectTenor.addEventListener("change", calculateKredit);
 
-  // Initial Calculation
   calculateKredit();
 }
 
-// 5. Zone 3: Tukar Tambah Wizard
+// 5. Zone 3: Pasang Iklan / Jual Mobil Wizard (Strict P2P / No emojis)
 let tradeInStep = 1;
 const tradeInData = {
   merek: "",
@@ -518,7 +505,6 @@ function initTradeInWizard() {
 
   if (!btnNext1 || wizardSteps.length === 0) return;
 
-  // Step 1 input mapping
   const selectMerek = document.getElementById("wizard-merek");
   const inputModel = document.getElementById("wizard-model");
   const inputTahun = document.getElementById("wizard-tahun");
@@ -535,12 +521,11 @@ function initTradeInWizard() {
     goToStep(2);
   });
 
-  // Step 2 Condition Card select
   const conditionCards = document.querySelectorAll(".condition-card");
   conditionCards.forEach(card => {
     card.addEventListener("click", () => {
-      conditionCards.forEach(c => c.classList.remove("ring-4", "ring-orange-500", "border-orange-500", "bg-orange-50/20"));
-      card.classList.add("ring-4", "ring-orange-500", "border-orange-500", "bg-orange-50/20");
+      conditionCards.forEach(c => c.classList.remove("ring-4", "ring-cyan-500", "border-cyan-500", "bg-cyan-50/20"));
+      card.classList.add("ring-4", "ring-cyan-500", "border-cyan-500", "bg-cyan-50/20");
       tradeInData.kondisi = card.dataset.condition;
     });
   });
@@ -559,10 +544,9 @@ function initTradeInWizard() {
       selectMerek.value = "";
       inputModel.value = "";
       inputTahun.value = 2018;
-      // reset cards
       conditionCards.forEach((c, idx) => {
-        c.classList.remove("ring-4", "ring-orange-500", "border-orange-500", "bg-orange-50/20");
-        if (idx === 1) c.classList.add("ring-4", "ring-orange-500", "border-orange-500", "bg-orange-50/20"); // default "Baik"
+        c.classList.remove("ring-4", "ring-cyan-500", "border-cyan-500", "bg-cyan-50/20");
+        if (idx === 1) c.classList.add("ring-4", "ring-cyan-500", "border-cyan-500", "bg-cyan-50/20");
       });
       tradeInData.kondisi = "Baik";
       goToStep(1);
@@ -579,24 +563,20 @@ function initTradeInWizard() {
       }
     });
 
-    // Update indicator UI
     stepIndicators.forEach((ind, idx) => {
       const stepNum = idx + 1;
       const ring = ind.querySelector(".step-ring");
       const label = ind.querySelector(".step-label");
 
       if (stepNum < step) {
-        // Completed
-        ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-orange-500 text-white font-bold text-sm shadow-sm";
-        ring.innerHTML = `✓`;
+        ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-cyan-500 text-white font-bold text-sm shadow-sm";
+        ring.innerHTML = "Done";
         label.className = "step-label hidden md:block text-xs font-semibold text-slate-700";
       } else if (stepNum === step) {
-        // Active
         ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 text-white font-bold text-sm ring-4 ring-slate-100 shadow-sm";
         ring.innerHTML = stepNum;
         label.className = "step-label hidden md:block text-xs font-bold text-slate-900";
       } else {
-        // Pending
         ring.className = "step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm";
         ring.innerHTML = stepNum;
         label.className = "step-label hidden md:block text-xs font-medium text-slate-400";
@@ -605,7 +585,7 @@ function initTradeInWizard() {
   }
 }
 
-// Calculate instant Trade In Valuation range
+// Calculate Valuation & Set Sell WhatsApp trigger (No emojis)
 function calculateTradeInValuation() {
   const resultTitle = document.getElementById("trade-result-car");
   const resultPriceRange = document.getElementById("trade-result-range");
@@ -613,20 +593,18 @@ function calculateTradeInValuation() {
 
   if (!resultTitle || !resultPriceRange) return;
 
-  // Base pricing heuristics by brand
-  let basePrice = 200000000; // default average
+  let basePrice = 200000000;
   if (tradeInData.merek === "Toyota") basePrice = 220000000;
   else if (tradeInData.merek === "Honda") basePrice = 190000000;
   else if (tradeInData.merek === "Daihatsu") basePrice = 140000000;
   else if (tradeInData.merek === "Mitsubishi") basePrice = 240000000;
+  else if (tradeInData.merek === "Suzuki") basePrice = 180000000;
   else if (tradeInData.merek === "Hyundai") basePrice = 280000000;
 
-  // Year depreciation: ~8% compound per year from current year (2026)
   const yearsOld = Math.max(0, 2026 - tradeInData.tahun);
   let depreciatedPrice = basePrice * Math.pow(0.90, yearsOld);
 
-  // Condition adjustment
-  let conditionFactor = 1.0; // Baik
+  let conditionFactor = 1.0;
   if (tradeInData.kondisi === "Sangat Baik") conditionFactor = 1.08;
   else if (tradeInData.kondisi === "Butuh Perbaikan") conditionFactor = 0.82;
 
@@ -637,14 +615,13 @@ function calculateTradeInValuation() {
   resultTitle.textContent = `${tradeInData.merek} ${tradeInData.model} (${tradeInData.tahun})`;
   resultPriceRange.textContent = `${formatIDR(priceMin)} - ${formatIDR(priceMax)}`;
 
-  // Update WA Inspection button link
   if (btnWAInspection) {
-    const waText = `Halo MobilMudah, saya ingin menukarkan mobil saya:\n` +
-      `- Merek & Tipe: ${tradeInData.merek} ${tradeInData.model}\n` +
+    const waText = `Halo Admin MobilMudah, saya ingin menjual mobil saya di marketplace:\n` +
+      `- Merek dan Tipe: ${tradeInData.merek} ${tradeInData.model}\n` +
       `- Tahun: ${tradeInData.tahun}\n` +
       `- Kondisi: ${tradeInData.kondisi}\n` +
-      `- Estimasi website: ${formatIDR(priceMin)} - ${formatIDR(priceMax)}\n\n` +
-      `Bisa jadwalkan inspeksi gratis? Terima kasih.`;
+      `- Taksiran harga pasar: ${formatIDR(priceMin)} - ${formatIDR(priceMax)}\n\n` +
+      `Bagaimana prosedur memasukkan iklan unit ini? Terima kasih.`;
     btnWAInspection.href = `https://wa.me/628123456789?text=${encodeURIComponent(waText)}`;
   }
 }
@@ -671,7 +648,6 @@ function initModals() {
     document.body.classList.remove("overflow-hidden");
   });
 
-  // Close modal clicking backdrop
   detailModal.addEventListener("click", (e) => {
     if (e.target === detailModal) {
       detailModal.classList.add("hidden");
@@ -687,7 +663,6 @@ function openCarDetail(carId) {
   const detailModal = document.getElementById("detail-modal");
   if (!detailModal) return;
 
-  // Fill Modal Elements
   document.getElementById("modal-title").textContent = car.title;
   document.getElementById("modal-price").textContent = formatIDR(car.price);
   document.getElementById("modal-image").src = car.image;
@@ -698,22 +673,24 @@ function openCarDetail(carId) {
   document.getElementById("modal-color").textContent = car.color;
   document.getElementById("modal-year").textContent = car.year;
 
-  // Add click listener on Modal Simulate Button to scroll and prefill
+  // Set Seller name in modal spec block
+  const modalSellerName = document.getElementById("modal-seller-name");
+  if (modalSellerName) {
+    modalSellerName.textContent = car.seller;
+  }
+
   const modalSimBtn = document.getElementById("modal-sim-btn");
   if (modalSimBtn) {
     modalSimBtn.onclick = () => {
       detailModal.classList.add("hidden");
       document.body.classList.remove("overflow-hidden");
 
-      // Prefill simulator Price input
       const simPriceInput = document.getElementById("sim-price");
       if (simPriceInput) {
         simPriceInput.value = car.price;
-        // Trigger event to recalculate
         simPriceInput.dispatchEvent(new Event('input'));
       }
 
-      // Scroll to finance section
       const simulasiSec = document.getElementById("simulasi-section");
       if (simulasiSec) {
         simulasiSec.scrollIntoView({ behavior: "smooth" });
@@ -721,32 +698,31 @@ function openCarDetail(carId) {
     };
   }
 
-  // Modal WA button link
   const modalWaBtn = document.getElementById("modal-wa-btn");
   if (modalWaBtn) {
     modalWaBtn.onclick = () => {
-      contactSeller(car.title, car.price);
+      contactSeller(car.title, car.price, car.seller);
     };
   }
 
-  // Open UI
   detailModal.classList.remove("hidden");
   document.body.classList.add("overflow-hidden");
 }
 
-// Global hook for contact button
-function contactSeller(carTitle, price) {
+// Global hook for contact button (No emojis)
+function contactSeller(carTitle, price, sellerName) {
   const formattedPrice = formatIDR(price);
-  const waText = `Halo MobilMudah, saya tertarik dengan unit berikut:\n` +
+  const waText = `Halo, saya tertarik dengan unit Anda yang diiklankan di MobilMudah:\n` +
     `- Unit: ${carTitle}\n` +
-    `- Harga: ${formattedPrice}\n\n` +
-    `Apakah unit ini masih tersedia?`;
+    `- Harga: ${formattedPrice}\n` +
+    `- Penjual: ${sellerName}\n\n` +
+    `Apakah unit ini masih tersedia untuk dinegosiasikan?`;
   
   window.open(`https://wa.me/628123456789?text=${encodeURIComponent(waText)}`, '_blank');
 }
 
-// Global hook for Floating WhatsApp Button
+// Global hook for Floating WhatsApp Button / Hubungi Admin (No emojis)
 function contactGeneralWA() {
-  const waText = `Halo MobilMudah, saya butuh informasi tentang cari/jual mobil di marketplace Anda.`;
+  const waText = `Halo Admin MobilMudah, saya butuh bantuan mengenai pendaftaran akun, pemasangan iklan, atau verifikasi unit mobil bekas di marketplace Anda.`;
   window.open(`https://wa.me/628123456789?text=${encodeURIComponent(waText)}`, '_blank');
 }
