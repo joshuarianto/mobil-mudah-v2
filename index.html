@@ -1,20 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MobilMudah - Cari & Jual Mobil Bekas Tanpa Ribet</title>
-  <meta name="description" content="Platform marketplace otomotif tepercaya untuk membeli dan menjual mobil bekas di Indonesia dengan simulasi kredit instan dan pasang iklan praktis.">
-  
+  <meta name="description"
+    content="Platform marketplace otomotif tepercaya untuk membeli dan menjual mobil bekas di Indonesia dengan simulasi kredit instan dan pasang iklan praktis.">
+
   <!-- Tailwind CSS v4 Play CDN -->
   <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
-  
+
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="index.css">
 
   <!-- Leaflet CSS for Map -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-  
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
   <style type="text/css">
     /* Extra Tailored Configuration for Tailwind v4 Play CDN */
     @theme {
@@ -25,6 +28,7 @@
     }
   </style>
 </head>
+
 <body class="bg-white text-slate-800 antialiased">
 
   <!-- 1. Minimalist Sticky Navbar -->
@@ -33,37 +37,48 @@
       <div class="flex items-center justify-between h-20">
         <!-- Brand Logo -->
         <a href="#" class="flex items-center gap-2.5">
-          <div class="w-11 h-11 rounded-xl bg-white border-2 border-slate-200/80 flex items-center justify-center shadow-sm">
-            <img src="assets/logo.png" alt="MobilMudah Logo" class="w-8 h-8 object-contain">
+          <div
+            class="w-11 h-11 rounded-xl bg-white border-2 border-slate-200/80 flex items-center justify-center shadow-sm">
+            <img src="assets/logo.png" alt="MobilMudah Logo" class="w-12 h-8 object-contain">
           </div>
           <div class="flex flex-col">
-            <span class="text-xl font-extrabold text-white tracking-tight leading-tight">Mobil<span class="text-cyan-500">Mudah</span></span>
+            <span class="text-xl font-extrabold text-white tracking-tight leading-tight">Mobil<span
+                class="text-cyan-500">Mudah</span></span>
             <span class="text-[9px] text-slate-400 font-medium tracking-widest uppercase">Katalog Mobil Bekas</span>
           </div>
         </a>
 
         <!-- Desktop Navigation Menu -->
         <nav class="hidden md:flex items-center gap-8">
-          <a href="#cari" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Cari Mobil</a>
-          <a href="#simulasi" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Pasang Iklan</a>
-          <a href="tel:+62082199988685" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Hubungi Admin</a>
+          <a href="#cari" class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Cari
+            Mobil</a>
+          <a href="#simulasi"
+            class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Pasang Iklan</a>
+          <a href="tel:+62082199988685"
+            class="nav-link text-sm font-medium text-slate-300 hover:text-white transition-colors">Hubungi Admin</a>
         </nav>
 
         <!-- Right Side Contact CTA -->
         <div class="hidden md:flex items-center gap-4">
-          <a href="tel:+62082199988685" class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold">
+          <a href="tel:+62082199988685"
+            class="flex items-center gap-2 text-slate-300 hover:text-white transition-colors text-sm font-semibold">
             <svg class="w-5 h-5 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+              </path>
             </svg>
             +62 0821 9998 8685
           </a>
-          <a href="tel:+62082199988685" class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold rounded-xl shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:-translate-y-0.5 transition duration-200">
+          <a href="tel:+62082199988685"
+            class="px-5 py-2.5 bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-bold rounded-xl shadow-md shadow-cyan-500/20 hover:shadow-cyan-500/35 hover:-translate-y-0.5 transition duration-200">
             Hubungi Admin
           </a>
         </div>
 
         <!-- Hamburger Icon for Mobile -->
-        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition" aria-label="Toggle Menu">
+        <button id="mobile-menu-btn"
+          class="md:hidden p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 transition"
+          aria-label="Toggle Menu">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
           </svg>
@@ -72,18 +87,23 @@
     </div>
 
     <!-- Mobile Dropdown Menu -->
-    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-3 shadow-2xl">
+    <div id="mobile-menu"
+      class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 py-4 space-y-3 shadow-2xl">
       <a href="#cari" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Cari Mobil</a>
       <a href="#simulasi" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Pasang Iklan</a>
-      <a href="tel:+62082199988685" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Hubungi Admin</a>
+      <a href="tel:+62082199988685" class="block py-2 text-slate-300 hover:text-white text-sm font-medium">Hubungi
+        Admin</a>
       <div class="pt-4 border-t border-slate-800 flex flex-col gap-3">
         <a href="tel:+62082199988685" class="flex items-center gap-2 text-slate-300 text-sm font-semibold">
           <svg class="w-4 h-4 text-cyan-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+            </path>
           </svg>
           +62 0821 9998 8685
         </a>
-        <a href="tel:+62082199988685" class="w-full text-center px-4 py-2.5 bg-cyan-500 text-white font-bold rounded-lg text-xs">
+        <a href="tel:+62082199988685"
+          class="w-full text-center px-4 py-2.5 bg-cyan-500 text-white font-bold rounded-lg text-xs">
           Hubungi Admin
         </a>
       </div>
@@ -91,35 +111,44 @@
   </header>
 
   <!-- 2. Zone 1: Hero Section & Advanced Search Filters -->
-  <section id="cari" class="relative bg-slate-900 pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden flex items-center min-h-screen">
+  <section id="cari"
+    class="relative bg-slate-900 pt-32 pb-24 md:pt-40 md:pb-32 overflow-hidden flex items-center min-h-screen">
     <!-- Background overlay containing the AI generated car visual -->
     <div class="absolute inset-0 z-0">
-      <img src="assets/hero_car_banner.png" alt="MobilMudah Premium Banner" class="w-full h-full object-cover opacity-35 mix-blend-luminosity filter blur-[1px]">
+      <img src="assets/hero_car_banner.png" alt="MobilMudah Premium Banner"
+        class="w-full h-full object-cover opacity-35 mix-blend-luminosity filter blur-[1px]">
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/90 to-slate-900/40"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
+
         <!-- Left Side: Copy and Headline -->
         <div class="lg:col-span-6 text-center lg:text-left scroll-animate">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-6">
             Marketplace Mobil Bekas Terpercaya di Indonesia
           </span>
           <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.1]">
-            Cari dan Jual <br class="hidden sm:inline">Mobil Bekas <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500">Tanpa Ribet</span>
+            Cari dan Jual <br class="hidden sm:inline">Mobil Bekas <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-500">Tanpa
+              Ribet</span>
           </h1>
           <p class="mt-6 text-lg text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Platform marketplace tepercaya untuk mempertemukan pembeli dan penjual mobil di seluruh Indonesia. Temukan penawaran terbaik langsung dari pemilik unit maupun dealer rekanan.
+            Platform marketplace tepercaya untuk mempertemukan pembeli dan penjual mobil di seluruh Indonesia. Temukan
+            penawaran terbaik langsung dari pemilik unit maupun dealer rekanan.
           </p>
           <div class="mt-8 flex flex-wrap justify-center lg:justify-start gap-4">
-            <a href="#showroom" class="px-6 py-3.5 bg-brand-target hover:bg-slate-900 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition flex items-center gap-2 border border-slate-800">
+            <a href="#showroom"
+              class="px-6 py-3.5 bg-brand-target hover:bg-slate-900 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition flex items-center gap-2 border border-slate-800">
               Cari Mobil Bekas
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 13l-7 7-7-7m14-6l-7 7-7-7"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                  d="M19 13l-7 7-7-7m14-6l-7 7-7-7"></path>
               </svg>
             </a>
-            <a href="#simulasi" class="px-6 py-3.5 bg-slate-800/80 hover:bg-slate-700/80 text-white font-bold rounded-xl border border-slate-700 hover:border-slate-600 backdrop-blur-md transition">
+            <a href="#simulasi"
+              class="px-6 py-3.5 bg-slate-800/80 hover:bg-slate-700/80 text-white font-bold rounded-xl border border-slate-700 hover:border-slate-600 backdrop-blur-md transition">
               Jual Mobil Sekarang
             </a>
           </div>
@@ -130,14 +159,16 @@
           <div class="bg-white/95 backdrop-blur-lg rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 glow-cyan">
             <h2 class="text-2xl font-extrabold text-slate-900 tracking-tight">Cari Mobil Cepat</h2>
             <p class="text-sm text-slate-500 mt-1 mb-6">Pilih kriteria untuk menemukan kecocokan unit yang tepat.</p>
-            
+
             <form id="filter-form" class="space-y-4">
               <!-- Basic Parameter Row -->
               <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <!-- Lokasi (Location) -->
                 <div class="flex flex-col gap-1">
-                  <label for="filter-lokasi" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Lokasi</label>
-                  <select id="filter-lokasi" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition">
+                  <label for="filter-lokasi"
+                    class="text-xs font-bold text-slate-700 uppercase tracking-wider">Lokasi</label>
+                  <select id="filter-lokasi"
+                    class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition">
                     <option value="Semua">Semua Lokasi</option>
                     <option value="Jabodetabek">Jabodetabek</option>
                     <option value="Bandung">Bandung</option>
@@ -149,8 +180,10 @@
                 </div>
                 <!-- Merek (Make) -->
                 <div class="flex flex-col gap-1">
-                  <label for="filter-merek" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Merek</label>
-                  <select id="filter-merek" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition">
+                  <label for="filter-merek"
+                    class="text-xs font-bold text-slate-700 uppercase tracking-wider">Merek</label>
+                  <select id="filter-merek"
+                    class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition">
                     <option value="Semua">Semua Merek</option>
                     <option value="Toyota">Toyota</option>
                     <option value="Honda">Honda</option>
@@ -162,8 +195,10 @@
                 </div>
                 <!-- Harga (Price Range) -->
                 <div class="flex flex-col gap-1">
-                  <label for="filter-harga" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Harga Maks</label>
-                  <select id="filter-harga" class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition">
+                  <label for="filter-harga" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Harga
+                    Maks</label>
+                  <select id="filter-harga"
+                    class="w-full bg-slate-50 border border-slate-200 text-slate-800 rounded-xl px-3 py-3 text-sm font-medium focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition">
                     <option value="Semua">Semua Harga</option>
                     <option value="< 150">Di bawah Rp 150 Juta</option>
                     <option value="150-300">Rp 150 Juta - Rp 300 Juta</option>
@@ -174,8 +209,10 @@
 
               <!-- "Filter Lanjutan" (Advanced Specs Toggle) -->
               <div class="pt-2">
-                <button type="button" id="adv-toggle" class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-cyan-550 transition-colors focus:outline-none">
-                  <svg id="adv-chevron" class="w-4.5 h-4.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <button type="button" id="adv-toggle"
+                  class="flex items-center gap-1.5 text-sm font-semibold text-slate-700 hover:text-cyan-550 transition-colors focus:outline-none">
+                  <svg id="adv-chevron" class="w-4.5 h-4.5 transition-transform duration-300" fill="none"
+                    stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
                   </svg>
                   <span>Filter Lanjutan (Spesifikasi)</span>
@@ -188,9 +225,12 @@
                     <div class="space-y-1.5">
                       <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Transmisi</span>
                       <div class="flex rounded-lg border border-slate-200 p-0.5 bg-slate-100/50">
-                        <button type="button" data-value="Semua" class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md bg-slate-900 text-white transition-all text-center">Semua</button>
-                        <button type="button" data-value="Manual" class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:text-slate-900 transition-all text-center">Manual</button>
-                        <button type="button" data-value="Otomatis" class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:text-slate-900 transition-all text-center">Otomatis</button>
+                        <button type="button" data-value="Semua"
+                          class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md bg-slate-900 text-white transition-all text-center">Semua</button>
+                        <button type="button" data-value="Manual"
+                          class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:text-slate-900 transition-all text-center">Manual</button>
+                        <button type="button" data-value="Otomatis"
+                          class="tx-filter-btn flex-1 py-1.5 text-xs font-bold rounded-md text-slate-700 hover:text-slate-900 transition-all text-center">Otomatis</button>
                       </div>
                     </div>
 
@@ -198,10 +238,14 @@
                     <div class="space-y-1.5">
                       <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Bahan Bakar</span>
                       <div class="grid grid-cols-4 gap-1">
-                        <button type="button" data-value="Bensin" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Bensin</button>
-                        <button type="button" data-value="Diesel" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Diesel</button>
-                        <button type="button" data-value="Hybrid" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Hybrid</button>
-                        <button type="button" data-value="Listrik (EV)" class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Listrik</button>
+                        <button type="button" data-value="Bensin"
+                          class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Bensin</button>
+                        <button type="button" data-value="Diesel"
+                          class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Diesel</button>
+                        <button type="button" data-value="Hybrid"
+                          class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Hybrid</button>
+                        <button type="button" data-value="Listrik (EV)"
+                          class="fuel-filter-btn py-1.5 text-[10px] font-bold rounded-lg border border-slate-200 hover:border-cyan-500 bg-white transition text-center">Listrik</button>
                       </div>
                     </div>
                   </div>
@@ -210,22 +254,39 @@
                   <div class="space-y-1.5">
                     <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Pilihan Warna</span>
                     <div class="flex items-center gap-3">
-                      <button type="button" data-value="Hitam" class="color-chip w-7 h-7 rounded-full bg-slate-950 border border-slate-800 cursor-pointer shadow-sm transition" title="Hitam"></button>
-                      <button type="button" data-value="Putih" class="color-chip w-7 h-7 rounded-full bg-white border border-slate-300 cursor-pointer shadow-sm transition" title="Putih"></button>
-                      <button type="button" data-value="Silver" class="color-chip w-7 h-7 rounded-full bg-slate-300 border border-slate-400 cursor-pointer shadow-sm transition" title="Silver"></button>
-                      <button type="button" data-value="Abu-abu" class="color-chip w-7 h-7 rounded-full bg-slate-500 border border-slate-600 cursor-pointer shadow-sm transition" title="Abu-abu"></button>
-                      <button type="button" data-value="Merah" class="color-chip w-7 h-7 rounded-full bg-red-600 border border-red-700 cursor-pointer shadow-sm transition" title="Merah"></button>
-                      <button type="button" data-value="Biru" class="color-chip w-7 h-7 rounded-full bg-blue-600 border border-blue-700 cursor-pointer shadow-sm transition" title="Biru"></button>
+                      <button type="button" data-value="Hitam"
+                        class="color-chip w-7 h-7 rounded-full bg-slate-950 border border-slate-800 cursor-pointer shadow-sm transition"
+                        title="Hitam"></button>
+                      <button type="button" data-value="Putih"
+                        class="color-chip w-7 h-7 rounded-full bg-white border border-slate-300 cursor-pointer shadow-sm transition"
+                        title="Putih"></button>
+                      <button type="button" data-value="Silver"
+                        class="color-chip w-7 h-7 rounded-full bg-slate-300 border border-slate-400 cursor-pointer shadow-sm transition"
+                        title="Silver"></button>
+                      <button type="button" data-value="Abu-abu"
+                        class="color-chip w-7 h-7 rounded-full bg-slate-500 border border-slate-600 cursor-pointer shadow-sm transition"
+                        title="Abu-abu"></button>
+                      <button type="button" data-value="Merah"
+                        class="color-chip w-7 h-7 rounded-full bg-red-600 border border-red-700 cursor-pointer shadow-sm transition"
+                        title="Merah"></button>
+                      <button type="button" data-value="Biru"
+                        class="color-chip w-7 h-7 rounded-full bg-blue-600 border border-blue-700 cursor-pointer shadow-sm transition"
+                        title="Biru"></button>
                       <span class="text-[10px] text-slate-400 font-medium ml-1">*Klik chip untuk memilih warna</span>
                     </div>
                   </div>
 
                   <!-- Kilometer Tier Selection -->
                   <div class="space-y-1.5">
-                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Batas Jarak Tempuh (Kilometer)</span>
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block">Batas Jarak Tempuh
+                      (Kilometer)</span>
                     <div class="grid grid-cols-2 gap-2">
-                      <button type="button" data-value="< 20000" class="km-filter-btn py-2 text-xs font-bold rounded-lg border border-slate-200 bg-white transition hover:border-cyan-500 text-center">&lt; 20.000 km</button>
-                      <button type="button" data-value="< 50000" class="km-filter-btn py-2 text-xs font-bold rounded-lg border border-slate-200 bg-white transition hover:border-cyan-500 text-center">&lt; 50.000 km</button>
+                      <button type="button" data-value="< 20000"
+                        class="km-filter-btn py-2 text-xs font-bold rounded-lg border border-slate-200 bg-white transition hover:border-cyan-500 text-center">&lt;
+                        20.000 km</button>
+                      <button type="button" data-value="< 50000"
+                        class="km-filter-btn py-2 text-xs font-bold rounded-lg border border-slate-200 bg-white transition hover:border-cyan-500 text-center">&lt;
+                        50.000 km</button>
                     </div>
                   </div>
                 </div>
@@ -233,10 +294,12 @@
 
               <!-- Filter Action Buttons -->
               <div class="pt-2 grid grid-cols-12 gap-2">
-                <button type="button" id="btn-reset-filters" class="col-span-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-xl transition">
+                <button type="button" id="btn-reset-filters"
+                  class="col-span-4 py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-xl transition">
                   Reset
                 </button>
-                <button type="submit" id="btn-cari" class="col-span-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-sm font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition">
+                <button type="submit" id="btn-cari"
+                  class="col-span-8 py-3 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-sm font-extrabold rounded-xl shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/35 transition">
                   Cari Mobil
                 </button>
               </div>
@@ -251,16 +314,18 @@
   <!-- 3. Zone 2: Rekomendasi Mobil Terbaru -->
   <section id="showroom" class="py-24 bg-slate-50 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <!-- Section Title -->
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 scroll-animate">
         <div>
           <span class="text-cyan-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Pilihan Terbaru</span>
           <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Rekomendasi Mobil Terbaru</h2>
-          <p class="text-slate-500 mt-2">Koleksi unit mobil bekas terbaik yang diiklankan langsung oleh penjual di seluruh Indonesia.</p>
+          <p class="text-slate-500 mt-2">Koleksi unit mobil bekas terbaik yang diiklankan langsung oleh penjual di
+            seluruh Indonesia.</p>
         </div>
         <div class="mt-4 md:mt-0 flex gap-2">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">
+          <span
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold">
             Peta Penjual Aktif
           </span>
         </div>
@@ -277,31 +342,40 @@
   <!-- 4. Zone 3: Interactive Valuation & Upload Wizard (Pasang Iklan Module) -->
   <section id="simulasi" class="py-24 bg-white relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
-        
+
         <!-- Left Side: Pasang Iklan Wizard with Sliding Panels -->
         <div class="lg:col-span-6 flex flex-col justify-between scroll-animate">
-          <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-100 h-full flex flex-col justify-between shadow-sm overflow-hidden">
+          <div
+            class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-100 h-full flex flex-col justify-between shadow-sm overflow-hidden">
             <div>
-              <span class="text-cyan-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Layanan Iklan</span>
+              <span class="text-cyan-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Layanan
+                Iklan</span>
               <h3 class="text-2xl font-extrabold text-slate-900 tracking-tight">Pasang Iklan Mobil Bekas</h3>
-              <p class="text-sm text-slate-500 mt-1 mb-8">Lengkapi data mobil Anda untuk mendapatkan taksiran harga jual dan memasang iklan di platform kami.</p>
+              <p class="text-sm text-slate-500 mt-1 mb-8">Lengkapi data mobil Anda untuk mendapatkan taksiran harga jual
+                dan memasang iklan di platform kami.</p>
 
               <!-- Progress Trackers -->
               <div class="flex items-center justify-between mb-8 max-w-sm">
                 <div class="wizard-indicator-step flex items-center gap-2" data-step="1">
-                  <div class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 text-white font-bold text-sm ring-4 ring-slate-100 shadow-sm">1</div>
+                  <div
+                    class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-900 text-white font-bold text-sm ring-4 ring-slate-100 shadow-sm">
+                    1</div>
                   <span class="step-label hidden md:block text-xs font-bold text-slate-900">Detail Mobil</span>
                 </div>
                 <div class="h-0.5 w-12 bg-slate-200"></div>
                 <div class="wizard-indicator-step flex items-center gap-2" data-step="2">
-                  <div class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm">2</div>
+                  <div
+                    class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm">
+                    2</div>
                   <span class="step-label hidden md:block text-xs font-medium text-slate-400">Kondisi</span>
                 </div>
                 <div class="h-0.5 w-12 bg-slate-200"></div>
                 <div class="wizard-indicator-step flex items-center gap-2" data-step="3">
-                  <div class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm">3</div>
+                  <div
+                    class="step-ring w-8 h-8 rounded-full flex items-center justify-center bg-slate-200 text-slate-500 font-medium text-sm">
+                    3</div>
                   <span class="step-label hidden md:block text-xs font-medium text-slate-400">Taksiran</span>
                 </div>
               </div>
@@ -309,13 +383,15 @@
               <!-- Wizard Horizontal Slide Wrapper -->
               <div class="wizard-viewport">
                 <div id="wizard-slider" class="wizard-slider">
-                  
+
                   <!-- STEP 1: Detail Mobil -->
                   <div class="wizard-slide-item" data-step="1">
                     <div class="grid grid-cols-1 gap-4">
                       <div class="flex flex-col gap-1.5">
-                        <label for="wizard-merek" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Merek Mobil</label>
-                        <select id="wizard-merek" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition font-medium">
+                        <label for="wizard-merek"
+                          class="text-xs font-bold text-slate-700 uppercase tracking-wider">Merek Mobil</label>
+                        <select id="wizard-merek"
+                          class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition font-medium">
                           <option value="" disabled selected>Pilih Merek Mobil Anda</option>
                           <option value="Toyota">Toyota</option>
                           <option value="Honda">Honda</option>
@@ -326,12 +402,16 @@
                         </select>
                       </div>
                       <div class="flex flex-col gap-1.5">
-                        <label for="wizard-model" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Model / Tipe Mobil</label>
-                        <input type="text" id="wizard-model" placeholder="Contoh: Ertiga GL AT" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition font-medium">
+                        <label for="wizard-model"
+                          class="text-xs font-bold text-slate-700 uppercase tracking-wider">Model / Tipe Mobil</label>
+                        <input type="text" id="wizard-model" placeholder="Contoh: Ertiga GL AT"
+                          class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition font-medium">
                       </div>
                       <div class="flex flex-col gap-1.5">
-                        <label for="wizard-tahun" class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tahun Produksi</label>
-                        <select id="wizard-tahun" class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition font-medium">
+                        <label for="wizard-tahun"
+                          class="text-xs font-bold text-slate-700 uppercase tracking-wider">Tahun Produksi</label>
+                        <select id="wizard-tahun"
+                          class="bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none transition font-medium">
                           <option value="2025">2025</option>
                           <option value="2024">2024</option>
                           <option value="2023">2023</option>
@@ -347,7 +427,8 @@
                       </div>
                     </div>
                     <div class="mt-8 flex justify-end">
-                      <button type="button" id="wizard-next-1" class="px-6 py-3 bg-brand-target hover:bg-slate-900 text-white font-bold rounded-xl text-sm transition">
+                      <button type="button" id="wizard-next-1"
+                        class="px-6 py-3 bg-brand-target hover:bg-slate-900 text-white font-bold rounded-xl text-sm transition">
                         Lanjut Langkah 2
                       </button>
                     </div>
@@ -355,38 +436,53 @@
 
                   <!-- STEP 2: Kondisi (Radio Card Components, Default Selected: Baik) -->
                   <div class="wizard-slide-item" data-step="2" style="opacity: 0;">
-                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-3">Pilih Kondisi Fisik & Mesin Mobil</span>
+                    <span class="text-xs font-bold text-slate-700 uppercase tracking-wider block mb-3">Pilih Kondisi
+                      Fisik & Mesin Mobil</span>
                     <div class="grid grid-cols-1 gap-3">
                       <!-- Sangat Baik -->
-                      <button type="button" data-condition="Sangat Baik" class="condition-card text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-cyan-500 transition cursor-pointer flex gap-4 items-start focus:outline-none">
-                        <div class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-300 mt-1">Ok</div>
+                      <button type="button" data-condition="Sangat Baik"
+                        class="condition-card text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-cyan-500 transition cursor-pointer flex gap-4 items-start focus:outline-none">
+                        <div
+                          class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-300 mt-1">
+                          Ok</div>
                         <div>
                           <h5 class="font-bold text-slate-900 text-sm">Sangat Baik</h5>
-                          <p class="text-xs text-slate-500 mt-1">Cat mulus tanpa baret, interior bersih/original, track record dealer resmi, ban tebal.</p>
+                          <p class="text-xs text-slate-500 mt-1">Cat mulus tanpa baret, interior bersih/original, track
+                            record dealer resmi, ban tebal.</p>
                         </div>
                       </button>
                       <!-- Baik (Default Selected State Layout, Cyan Wrap Design) -->
-                      <button type="button" data-condition="Baik" class="condition-card text-left p-4 rounded-xl border-2 border-cyan-500 bg-cyan-50/20 transition cursor-pointer flex gap-4 items-start ring-4 ring-cyan-500 focus:outline-none">
-                        <div class="w-5 h-5 rounded-full bg-cyan-500 text-white flex items-center justify-center shrink-0 mt-1">Ok</div>
+                      <button type="button" data-condition="Baik"
+                        class="condition-card text-left p-4 rounded-xl border-2 border-cyan-500 bg-cyan-50/20 transition cursor-pointer flex gap-4 items-start ring-4 ring-cyan-500 focus:outline-none">
+                        <div
+                          class="w-5 h-5 rounded-full bg-cyan-500 text-white flex items-center justify-center shrink-0 mt-1">
+                          Ok</div>
                         <div>
                           <h5 class="font-bold text-slate-900 text-sm">Baik</h5>
-                          <p class="text-xs text-slate-500 mt-1">Baret halus normal pemakaian, mesin sehat, interior terawat, kelengkapan surat lengkap.</p>
+                          <p class="text-xs text-slate-500 mt-1">Baret halus normal pemakaian, mesin sehat, interior
+                            terawat, kelengkapan surat lengkap.</p>
                         </div>
                       </button>
                       <!-- Butuh Perbaikan -->
-                      <button type="button" data-condition="Butuh Perbaikan" class="condition-card text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-cyan-500 transition cursor-pointer flex gap-4 items-start focus:outline-none">
-                        <div class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-300 mt-1">Ok</div>
+                      <button type="button" data-condition="Butuh Perbaikan"
+                        class="condition-card text-left p-4 rounded-xl border border-slate-200 bg-white hover:border-cyan-500 transition cursor-pointer flex gap-4 items-start focus:outline-none">
+                        <div
+                          class="w-5 h-5 rounded-full bg-slate-100 flex items-center justify-center shrink-0 border border-slate-300 mt-1">
+                          Ok</div>
                         <div>
                           <h5 class="font-bold text-slate-900 text-sm">Butuh Perbaikan</h5>
-                          <p class="text-xs text-slate-500 mt-1">Ada penyok/baret dalam, interior kotor, mesin kasar/perlu servis besar, kelengkapan berkurang.</p>
+                          <p class="text-xs text-slate-500 mt-1">Ada penyok/baret dalam, interior kotor, mesin
+                            kasar/perlu servis besar, kelengkapan berkurang.</p>
                         </div>
                       </button>
                     </div>
                     <div class="mt-8 flex justify-between">
-                      <button type="button" id="wizard-prev-2" class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition">
+                      <button type="button" id="wizard-prev-2"
+                        class="px-6 py-3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-xl text-sm transition">
                         Kembali
                       </button>
-                      <button type="button" id="wizard-next-2" class="px-6 py-3 bg-brand-target hover:bg-slate-900 text-white font-bold rounded-xl text-sm transition">
+                      <button type="button" id="wizard-next-2"
+                        class="px-6 py-3 bg-brand-target hover:bg-slate-900 text-white font-bold rounded-xl text-sm transition">
                         Dapatkan Estimasi
                       </button>
                     </div>
@@ -395,19 +491,25 @@
                   <!-- STEP 3: Results -->
                   <div class="wizard-slide-item" data-step="3" style="opacity: 0;">
                     <div class="bg-white rounded-2xl p-6 border border-slate-200 text-center shadow-sm">
-                      <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block">Taksiran Harga Pasar Mobil Anda</span>
-                      <h4 id="trade-result-car" class="font-extrabold text-slate-800 text-lg mt-2">Toyota Avanza 2018</h4>
-                      <div id="trade-result-range" class="text-2xl sm:text-3xl font-extrabold text-cyan-500 tracking-tight mt-3 mb-1">
+                      <span class="text-xs text-slate-400 font-bold uppercase tracking-wider block">Taksiran Harga Pasar
+                        Mobil Anda</span>
+                      <h4 id="trade-result-car" class="font-extrabold text-slate-800 text-lg mt-2">Toyota Avanza 2018
+                      </h4>
+                      <div id="trade-result-range"
+                        class="text-2xl sm:text-3xl font-extrabold text-cyan-500 tracking-tight mt-3 mb-1">
                         Rp 140.000.000 - Rp 155.000.000
                       </div>
-                      <span class="text-[10px] text-slate-400 font-medium block">*Harga bersifat estimasi awal tergantung hasil inspeksi fisik langsung</span>
+                      <span class="text-[10px] text-slate-400 font-medium block">*Harga bersifat estimasi awal
+                        tergantung hasil inspeksi fisik langsung</span>
                     </div>
 
                     <div class="mt-6 flex flex-col gap-2">
-                      <a id="trade-wa-btn" href="#" target="_blank" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold rounded-xl shadow-md text-center transition flex items-center justify-center gap-2">
+                      <a id="trade-wa-btn" href="#" target="_blank"
+                        class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-extrabold rounded-xl shadow-md text-center transition flex items-center justify-center gap-2">
                         Pasang Iklan via WhatsApp
                       </a>
-                      <button type="button" id="wizard-reset" class="w-full py-3 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold rounded-xl transition">
+                      <button type="button" id="wizard-reset"
+                        class="w-full py-3 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-bold rounded-xl transition">
                         Ulangi Taksiran
                       </button>
                     </div>
@@ -422,29 +524,37 @@
 
         <!-- Right Side: Simulasi Kredit -->
         <div id="simulasi-section" class="lg:col-span-6 flex flex-col justify-between scroll-animate">
-          <div class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white h-full flex flex-col justify-between shadow-2xl relative overflow-hidden glow-cyan">
+          <div
+            class="bg-slate-900 rounded-3xl p-6 sm:p-8 text-white h-full flex flex-col justify-between shadow-2xl relative overflow-hidden glow-cyan">
             <!-- Background glow nodes -->
-            <div class="absolute w-64 h-64 bg-cyan-500/10 rounded-full filter blur-3xl -top-20 -right-20 pointer-events-none"></div>
-            
+            <div
+              class="absolute w-64 h-64 bg-cyan-500/10 rounded-full filter blur-3xl -top-20 -right-20 pointer-events-none">
+            </div>
+
             <div>
-              <span class="text-cyan-400 text-xs font-extrabold uppercase tracking-widest block mb-2">Simulasi Keuangan</span>
+              <span class="text-cyan-400 text-xs font-extrabold uppercase tracking-widest block mb-2">Simulasi
+                Keuangan</span>
               <h3 class="text-2xl font-extrabold text-white tracking-tight">Kalkulator Cicilan Kredit</h3>
               <p class="text-sm text-slate-400 mt-1 mb-8">Hitung estimasi pengeluaran bulanan secara transparan.</p>
 
               <div class="space-y-6 relative z-10">
                 <!-- Harga Mobil Input -->
                 <div class="flex flex-col gap-1.5">
-                  <label for="sim-price" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Harga Mobil (Rupiah)</label>
-                  <input type="number" id="sim-price" value="215000000" min="50000000" max="2000000000" step="5000000" class="bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition font-semibold">
+                  <label for="sim-price" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Harga Mobil
+                    (Rupiah)</label>
+                  <input type="number" id="sim-price" value="215000000" min="50000000" max="2000000000" step="5000000"
+                    class="bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition font-semibold">
                 </div>
 
                 <!-- DP Percentage Slider -->
                 <div class="flex flex-col gap-1.5">
                   <div class="flex justify-between items-baseline">
-                    <label for="sim-dp" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Uang Muka / Down Payment (DP)</label>
+                    <label for="sim-dp" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Uang Muka /
+                      Down Payment (DP)</label>
                     <span id="sim-dp-percent-val" class="text-sm font-extrabold text-cyan-400">20%</span>
                   </div>
-                  <input type="range" id="sim-dp" min="20" max="80" value="20" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+                  <input type="range" id="sim-dp" min="20" max="80" value="20"
+                    class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer">
                   <div class="flex justify-between text-[11px] text-slate-400 mt-1">
                     <span>Min: 20%</span>
                     <span id="sim-dp-amount" class="font-semibold text-slate-300">Rp 43.000.000</span>
@@ -454,8 +564,10 @@
 
                 <!-- Tenor Selection -->
                 <div class="flex flex-col gap-1.5">
-                  <label for="sim-tenor" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tenor Kredit (Jangka Waktu)</label>
-                  <select id="sim-tenor" class="bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition font-semibold">
+                  <label for="sim-tenor" class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tenor Kredit
+                    (Jangka Waktu)</label>
+                  <select id="sim-tenor"
+                    class="bg-slate-800 border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-cyan-400 focus:border-cyan-400 outline-none transition font-semibold">
                     <option value="12">12 Bulan (1 Tahun) - Bunga ~4.5%</option>
                     <option value="24">24 Bulan (2 Tahun) - Bunga ~4.8%</option>
                     <option value="36" selected>36 Bulan (3 Tahun) - Bunga ~5.0%</option>
@@ -470,21 +582,29 @@
             <div class="mt-8 pt-6 border-t border-slate-800 relative z-10">
               <div class="grid grid-cols-2 gap-4 mb-5">
                 <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-800">
-                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Uang Muka (DP)</span>
-                  <span id="sim-result-dp" class="font-extrabold text-sm text-slate-200 mt-0.5 block">Rp 43.000.000</span>
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Uang Muka
+                    (DP)</span>
+                  <span id="sim-result-dp" class="font-extrabold text-sm text-slate-200 mt-0.5 block">Rp
+                    43.000.000</span>
                 </div>
                 <div class="bg-slate-800/50 p-3.5 rounded-xl border border-slate-800">
-                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Pokok Pinjaman</span>
-                  <span id="sim-result-loan" class="font-extrabold text-sm text-slate-200 mt-0.5 block">Rp 172.000.000</span>
+                  <span class="text-[10px] text-slate-400 font-bold block uppercase tracking-wider">Pokok
+                    Pinjaman</span>
+                  <span id="sim-result-loan" class="font-extrabold text-sm text-slate-200 mt-0.5 block">Rp
+                    172.000.000</span>
                 </div>
               </div>
-              
-              <div class="bg-gradient-to-r from-slate-800 to-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between">
+
+              <div
+                class="bg-gradient-to-r from-slate-800 to-slate-900 p-5 rounded-2xl border border-slate-800 flex items-center justify-between">
                 <div>
-                  <span class="text-xs text-cyan-400 font-bold block uppercase tracking-wider">Estimasi Cicilan / Bulan</span>
-                  <span id="sim-result-monthly" class="text-2xl font-black text-white tracking-tight mt-1 block">Rp 5.494.444</span>
+                  <span class="text-xs text-cyan-400 font-bold block uppercase tracking-wider">Estimasi Cicilan /
+                    Bulan</span>
+                  <span id="sim-result-monthly" class="text-2xl font-black text-white tracking-tight mt-1 block">Rp
+                    5.494.444</span>
                 </div>
-                <button type="button" onclick="contactGeneralWA()" class="px-4 py-2.5 bg-cyan-400 hover:bg-cyan-500 text-slate-950 font-black rounded-lg text-xs transition">
+                <button type="button" onclick="contactGeneralWA()"
+                  class="px-4 py-2.5 bg-cyan-400 hover:bg-cyan-500 text-slate-950 font-black rounded-lg text-xs transition">
                   Ajukan Kredit via Admin
                 </button>
               </div>
@@ -501,19 +621,25 @@
   <!-- 5. Zone 5: Security Architecture & Footer Core -->
   <section id="kontak" class="py-24 bg-slate-950 text-white relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <!-- Security Architecture Alert Block -->
       <div class="bg-amber-500/10 border-l-4 border-amber-500 p-6 rounded-2xl max-w-4xl mx-auto mb-16 scroll-animate">
         <div class="flex gap-4 items-start">
           <div class="text-amber-500 shrink-0 mt-0.5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+              </path>
             </svg>
           </div>
           <div>
-            <h4 class="font-extrabold text-amber-500 text-sm tracking-wide uppercase">Pemberitahuan Keamanan Penting</h4>
+            <h4 class="font-extrabold text-amber-500 text-sm tracking-wide uppercase">Pemberitahuan Keamanan Penting
+            </h4>
             <p class="text-xs text-slate-350 mt-1.5 leading-relaxed font-medium">
-              Selalu prioritaskan pemeriksaan fisik kendaraan secara langsung (uji jalan) dan lakukan verifikasi keabsahan seluruh berkas hukum (BPKB, STNK) sebelum melakukan transfer dana atau pembayaran nilai transaksi apa pun. MobilMudah tidak bertanggung jawab atas kerugian transaksi jual-beli eksternal pengguna.
+              Selalu prioritaskan pemeriksaan fisik kendaraan secara langsung (uji jalan) dan lakukan verifikasi
+              keabsahan seluruh berkas hukum (BPKB, STNK) sebelum melakukan transfer dana atau pembayaran nilai
+              transaksi apa pun. MobilMudah tidak bertanggung jawab atas kerugian transaksi jual-beli eksternal
+              pengguna.
             </p>
           </div>
         </div>
@@ -525,7 +651,8 @@
           <div>
             <span class="text-cyan-500 text-xs font-extrabold uppercase tracking-widest block mb-2">Kantor Pusat</span>
             <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">Hubungi Admin Kami</h2>
-            <p class="text-slate-400 mt-3">Hubungi tim admin MobilMudah untuk bantuan teknis, verifikasi penjual, pengiklanan premium, dan konsultasi kredit.</p>
+            <p class="text-slate-400 mt-3">Hubungi tim admin MobilMudah untuk bantuan teknis, verifikasi penjual,
+              pengiklanan premium, dan konsultasi kredit.</p>
           </div>
 
           <div class="space-y-4">
@@ -535,8 +662,10 @@
                 Jam Operasional Layanan Admin
               </h4>
               <ul class="text-xs text-slate-300 mt-3 space-y-2">
-                <li class="flex justify-between"><span>Senin - Sabtu:</span> <span class="font-bold text-white">09:00 - 19:00 WIB</span></li>
-                <li class="flex justify-between"><span>Minggu / Libur:</span> <span class="font-bold text-cyan-400">10:00 - 17:00 WIB</span></li>
+                <li class="flex justify-between"><span>Senin - Sabtu:</span> <span class="font-bold text-white">09:00 -
+                    19:00 WIB</span></li>
+                <li class="flex justify-between"><span>Minggu / Libur:</span> <span
+                    class="font-bold text-cyan-400">10:00 - 17:00 WIB</span></li>
               </ul>
             </div>
 
@@ -548,15 +677,18 @@
               <ul class="text-xs text-slate-300 mt-3 space-y-2">
                 <li class="flex items-center gap-2">
                   <span class="text-slate-400 font-semibold w-16">Telepon:</span>
-                  <a href="tel:+62082199988685" class="text-white hover:text-cyan-500 transition-colors font-medium">+62 0821 9998 8685</a>
+                  <a href="tel:+62082199988685" class="text-white hover:text-cyan-500 transition-colors font-medium">+62
+                    0821 9998 8685</a>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="text-slate-400 font-semibold w-16">E-mail:</span>
-                  <a href="mailto:info@mobilmudah.co.id" class="text-white hover:text-cyan-500 transition-colors font-medium">info@mobilmudah.co.id</a>
+                  <a href="mailto:info@mobilmudah.co.id"
+                    class="text-white hover:text-cyan-500 transition-colors font-medium">info@mobilmudah.co.id</a>
                 </li>
                 <li class="flex items-center gap-2">
                   <span class="text-slate-400 font-semibold w-16">Alamat:</span>
-                  <span class="text-slate-300 font-medium leading-snug">SCBD Lot 17, Sudirman, Jakarta Selatan, 12190</span>
+                  <span class="text-slate-300 font-medium leading-snug">SCBD Lot 17, Sudirman, Jakarta Selatan,
+                    12190</span>
                 </li>
               </ul>
             </div>
@@ -565,7 +697,8 @@
 
         <!-- Right Side: Interactive Leaflet Map Placeholder / Display -->
         <div class="lg:col-span-7">
-          <div class="bg-slate-900 rounded-3xl p-3 shadow-2xl border border-slate-850 h-[380px] sm:h-[450px] relative overflow-hidden">
+          <div
+            class="bg-slate-900 rounded-3xl p-3 shadow-2xl border border-slate-850 h-[380px] sm:h-[450px] relative overflow-hidden">
             <!-- The Map container -->
             <div id="map" class="w-full h-full rounded-2xl z-0"></div>
           </div>
@@ -588,19 +721,27 @@
   </footer>
 
   <!-- 6. FLOATING WHATSAPP BUTTON (Calls Support +62 0821 9998 8685) -->
-  <button onclick="contactGeneralWA()" class="fixed bottom-6 right-6 z-40 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:bg-emerald-600 hover:-translate-y-1 transition duration-300 animate-pulse-wa flex items-center justify-center" aria-label="Chat WhatsApp">
+  <button onclick="contactGeneralWA()"
+    class="fixed bottom-6 right-6 z-40 bg-emerald-500 text-white p-4 rounded-full shadow-2xl hover:bg-emerald-600 hover:-translate-y-1 transition duration-300 animate-pulse-wa flex items-center justify-center"
+    aria-label="Chat WhatsApp">
     <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.967C16.59 1.973 14.113 1.05 11.492 1.05 6.056 1.05 1.632 5.42 1.629 10.85c-.001 1.705.452 3.37 1.312 4.86l-.86 3.146 3.228-.846c1.294.707 2.766 1.096 4.348 1.1z"/>
+      <path
+        d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.73-1.455L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.37 9.864-9.799.002-2.63-1.023-5.101-2.885-6.967C16.59 1.973 14.113 1.05 11.492 1.05 6.056 1.05 1.632 5.42 1.629 10.85c-.001 1.705.452 3.37 1.312 4.86l-.86 3.146 3.228-.846c1.294.707 2.766 1.096 4.348 1.1z" />
     </svg>
   </button>
 
   <!-- 7. CAR DETAILS MODAL -->
-  <div id="detail-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 flex">
-    <div class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
+  <div id="detail-modal"
+    class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden items-center justify-center p-4 flex">
+    <div
+      class="bg-white w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
       <!-- Header with Close Button -->
       <div class="p-6 border-b border-slate-100 flex items-center justify-between shrink-0">
-        <h4 id="modal-title" class="font-extrabold text-slate-900 text-lg sm:text-xl line-clamp-1">Toyota Avanza 1.3 G AT 2022</h4>
-        <button id="modal-close" class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition" aria-label="Close Modal">
+        <h4 id="modal-title" class="font-extrabold text-slate-900 text-lg sm:text-xl line-clamp-1">Toyota Avanza 1.3 G
+          AT 2022</h4>
+        <button id="modal-close"
+          class="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition"
+          aria-label="Close Modal">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path>
           </svg>
@@ -653,11 +794,14 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex gap-3">
           <div class="text-cyan-500 shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 111.063.852l-.708 2.836a.75.75 0 001.063.852l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M11.25 11.25l.041-.02a.75.75 0 111.063.852l-.708 2.836a.75.75 0 001.063.852l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z">
+              </path>
             </svg>
           </div>
           <p class="text-xs text-slate-600 leading-normal font-medium">
-            Hubungi penjual langsung untuk menanyakan kelengkapan surat, menjadwalkan inspeksi fisik mandiri, dan negosiasi harga. Selalu lakukan transaksi secara aman dan verifikasi berkas hukum sebelum membeli.
+            Hubungi penjual langsung untuk menanyakan kelengkapan surat, menjadwalkan inspeksi fisik mandiri, dan
+            negosiasi harga. Selalu lakukan transaksi secara aman dan verifikasi berkas hukum sebelum membeli.
           </p>
         </div>
       </div>
@@ -669,10 +813,12 @@
           <span id="modal-price" class="text-xl sm:text-2xl font-black text-slate-900">Rp 215.000.000</span>
         </div>
         <div class="flex items-center gap-2">
-          <button id="modal-sim-btn" class="px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
+          <button id="modal-sim-btn"
+            class="px-4 py-3 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition">
             Simulasi Cicilan
           </button>
-          <button id="modal-wa-btn" class="px-4 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center gap-1 transition">
+          <button id="modal-wa-btn"
+            class="px-4 py-3 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl flex items-center gap-1 transition">
             Hubungi Penjual
           </button>
         </div>
@@ -681,7 +827,8 @@
   </div>
 
   <!-- Leaflet Javascript library for interactive mapping -->
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
   <!-- Core Javascript code -->
   <script src="app.js"></script>
@@ -709,13 +856,14 @@
         iconAnchor: [10, 10]
       });
 
-      L.marker([-6.223, 106.811], {icon: myIcon})
+      L.marker([-6.223, 106.811], { icon: myIcon })
         .addTo(map)
         .bindPopup("<div class='p-1'><b class='text-slate-900 text-sm'>Kantor Pusat MobilMudah SCBD</b><p class='text-xs text-slate-550 mt-1'>Sudirman Central Business District Lot 17</p></div>")
         .openPopup();
-    } catch(err) {
+    } catch (err) {
       console.warn("Map failed to load:", err);
     }
   </script>
 </body>
+
 </html>
